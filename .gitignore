@@ -2,9 +2,24 @@ node_modules/
 .next/
 .vercel/
 out/
+
+# Environment variables (keep only .env.example)
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+
+# Secrets, certificates, credentials, and local databases
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+*.sqlite
+*.sqlite3
+*.db
+*.har
+
 coverage/
 tsconfig.tsbuildinfo
 *.log
