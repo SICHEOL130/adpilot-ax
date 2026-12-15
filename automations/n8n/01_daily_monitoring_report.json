@@ -1,0 +1,67 @@
+{
+  "name": "AdPilot AX - 01 Daily Monitoring & Auto Report",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "cronExpression", "expression": "0 9 * * *" }]
+        }
+      },
+      "id": "schedule-1",
+      "name": "Daily 09:00 KST Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.ADPILOT_BASE_URL || 'http://localhost:3000'}}/api/agent",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"question\": \"오늘 광고 운영 현황을 보고서로 만들어 줘.\"}"
+      },
+      "id": "http-agent",
+      "name": "Call AdPilot AX Agent API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.first().json;\nconst facts = (res.sections?.verifiedFacts || []).map(f => '• ' + f).join('\\n');\nreturn [{ json: { title: '[AdPilot AX 일간 브리핑]', summary: res.answer, facts, mode: res.mode } }];"
+      },
+      "id": "code-format",
+      "name": "Format Slack Briefing",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "text": "={{$json.title + '\\n\\n' + $json.summary + '\\n\\n' + $json.facts}}"
+      },
+      "id": "slack-notify",
+      "name": "Send to Slack (Attach Credentials)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [1000, 300],
+      "notes": "Slack OAuth/Webhook Credential 연결 후 활성화하세요."
+    }
+  ],
+  "connections": {
+    "Daily 09:00 KST Trigger": {
+      "main": [[{ "node": "Call AdPilot AX Agent API", "type": "main", "index": 0 }]]
+    },
+    "Call AdPilot AX Agent API": {
+      "main": [[{ "node": "Format Slack Briefing", "type": "main", "index": 0 }]]
+    },
+    "Format Slack Briefing": {
+      "main": [[{ "node": "Send to Slack (Attach Credentials)", "type": "main", "index": 0 }]]
+    }
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "project": "AdPilot AX"
+  }
+}

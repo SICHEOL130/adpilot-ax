@@ -1,0 +1,53 @@
+{
+  "name": "AdPilot AX - 04 Critical Performance Drop Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 2 }]
+        }
+      },
+      "id": "trigger-2h",
+      "name": "Every 2 Hours Anomaly Monitor",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.ADPILOT_BASE_URL || 'http://localhost:3000'}}/api/agent",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"question\": \"지난주보다 광고 성과가 떨어진 이유가 뭐야?\"}"
+      },
+      "id": "http-drop",
+      "name": "Diagnose Performance Drop",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.first().json;\nreturn [{ json: { alertLevel: 'URGENT', summary: res.answer, proposals: res.proposals || [], verifiedFacts: res.sections?.verifiedFacts || [] } }];"
+      },
+      "id": "draft-alert",
+      "name": "Generate Urgent Alert Draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, 300]
+    }
+  ],
+  "connections": {
+    "Every 2 Hours Anomaly Monitor": {
+      "main": [[{ "node": "Diagnose Performance Drop", "type": "main", "index": 0 }]]
+    },
+    "Diagnose Performance Drop": {
+      "main": [[{ "node": "Generate Urgent Alert Draft", "type": "main", "index": 0 }]]
+    }
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "project": "AdPilot AX"
+  }
+}

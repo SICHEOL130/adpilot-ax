@@ -1,0 +1,74 @@
+{
+  "name": "AdPilot AX - 03 Creative Fatigue Refresh & Compliance QA",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "weeks", "weeksInterval": 1 }]
+        }
+      },
+      "id": "trigger-weekly",
+      "name": "Weekly Creative Check Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.ADPILOT_BASE_URL || 'http://localhost:3000'}}/api/creative",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"productName\":\"루미에르 베리어 크림 50ml\",\"productDescription\":\"세라마이드 5종 복합 성분 저자극 보습 장벽 크림\",\"price\":49000,\"discountPrice\":41000,\"targetAudience\":\"25-39세 민감·건성 피부\",\"objective\":\"Conversion\",\"tone\":\"신뢰/전문\",\"brandGuideKeywords\":[\"저자극\",\"장벽케어\"],\"forbiddenWords\":[\"완치\",\"100%\",\"무조건\"],\"channels\":[\"Google Ads\",\"Meta Ads\",\"Naver Search\",\"Kakao Moment\"]}"
+      },
+      "id": "http-creative",
+      "name": "Generate & Validate Creative Package",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json.overallStatus}}",
+              "operation": "equal",
+              "value2": "pass"
+            }
+          ]
+        }
+      },
+      "id": "if-pass",
+      "name": "Compliance Passed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [760, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const pkg = $input.first().json;\nreturn [{ json: { status: 'READY_FOR_MANAGER_REVIEW', abVariants: pkg.abTestVariants, channelCopies: pkg.channelCopies } }];"
+      },
+      "id": "review-queue",
+      "name": "Queue for Marketer Approval",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1020, 260]
+    }
+  ],
+  "connections": {
+    "Weekly Creative Check Trigger": {
+      "main": [[{ "node": "Generate & Validate Creative Package", "type": "main", "index": 0 }]]
+    },
+    "Generate & Validate Creative Package": {
+      "main": [[{ "node": "Compliance Passed?", "type": "main", "index": 0 }]]
+    },
+    "Compliance Passed?": {
+      "main": [[{ "node": "Queue for Marketer Approval", "type": "main", "index": 0 }]]
+    }
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "project": "AdPilot AX"
+  }
+}

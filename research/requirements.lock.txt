@@ -1,0 +1,8 @@
+# AdPilot AX 2.2 — Exact Pinned Python Research Environment Lock
+# Verified on Python 3.12.7 (Windows x64)
+numpy==2.5.4
+pandas==2.3.3
+scipy==1.18.1
+scikit-learn==1.8.0
+xgboost==3.2.0
+statsmodels==0.14.6

@@ -1,0 +1,3090 @@
+{
+  "metadata": {
+    "generatedAtUtc": "2026-12-14T05:27:48.809058+00:00",
+    "totalExperimentSeconds": 59.9,
+    "pythonVersion": "3.12.7",
+    "libraries": {
+      "numpy": "2.5.4",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.8.0",
+      "xgboost": "3.2.0",
+      "statsmodels": "0.14.6"
+    },
+    "randomSeeds": [
+      20261214,
+      20261215,
+      20261216,
+      20261217,
+      20261218
+    ],
+    "dataOriginNotice": "본 연구 실험은 실제 외부 고객사 데이터가 아닌 재현 가능한 다중 시드(5 seeds × 180 days) 시뮬레이션 데이터셋으로 수행되었으며, 웹 앱에서는 사용자 CSV/Excel 업로드 데이터와 명확히 구분됩니다."
+  },
+  "anomalyDetection": {
+    "experimentSetup": {
+      "seeds": [
+        20261214,
+        20261215,
+        20261216,
+        20261217,
+        20261218
+      ],
+      "independentHoldoutSeeds": [
+        20261219,
+        20261220,
+        20261221
+      ],
+      "totalDaysPerSeed": 180,
+      "campaignsPerSeed": 9,
+      "splitPolicy": "Strict Temporal Split: Train (Day 1–90) / Validation (Day 91–135, Threshold Tuning Only) / Holdout Test (Day 136–180, Final Evaluation Only)",
+      "leakagePrevention": "Rolling statistics use shift(1) past-only windows; thresholds are locked on Validation before evaluating Holdout Test, and operational model selection is verified on 3 separate unseen Holdout seeds.",
+      "evaluatedTestCampaignDaysTotal": 2025
+    },
+    "models": [
+      {
+        "model": "Z-Score",
+        "precisionMean": 39.66,
+        "precisionStd": 7.82,
+        "recallMean": 61.31,
+        "recallStd": 10.1,
+        "f1Mean": 47.27,
+        "f1Std": 5.93,
+        "fprMean": 7.14,
+        "fprStd": 2.55,
+        "runtimeMsMean": 4.57,
+        "confusionMatrix": {
+          "tp": 84,
+          "fp": 135,
+          "tn": 1752,
+          "fn": 54
+        },
+        "recallByType": {
+          "SPEND_SPIKE": 72.0,
+          "CTR_DROP": 58.3,
+          "CPA_RISE": 24.0,
+          "CONVERSION_DROP_ZERO": 80.8,
+          "ABNORMAL_CLICK_CVR": 66.7,
+          "GA4_DISCREPANCY": 65.0
+        },
+        "recallBySeverity": {
+          "mild": 54.1,
+          "moderate": 58.3,
+          "severe": 67.9
+        },
+        "selectedParamsSample": {
+          "seed": 20261214,
+          "z_threshold": 2.9
+        }
+      },
+      {
+        "model": "IQR",
+        "precisionMean": 69.33,
+        "precisionStd": 7.32,
+        "recallMean": 74.2,
+        "recallStd": 7.07,
+        "f1Mean": 71.2,
+        "f1Std": 4.13,
+        "fprMean": 2.49,
+        "fprStd": 0.99,
+        "runtimeMsMean": 6.69,
+        "confusionMatrix": {
+          "tp": 103,
+          "fp": 47,
+          "tn": 1840,
+          "fn": 35
+        },
+        "recallByType": {
+          "SPEND_SPIKE": 80.0,
+          "CTR_DROP": 75.0,
+          "CPA_RISE": 52.0,
+          "CONVERSION_DROP_ZERO": 100.0,
+          "ABNORMAL_CLICK_CVR": 33.3,
+          "GA4_DISCREPANCY": 100.0
+        },
+        "recallBySeverity": {
+          "mild": 62.2,
+          "moderate": 66.7,
+          "severe": 90.6
+        },
+        "selectedParamsSample": {
+          "seed": 20261214,
+          "iqr_multiplier": 2.5
+        }
+      },
+      {
+        "model": "EWMA",
+        "precisionMean": 68.35,
+        "precisionStd": 9.08,
+        "recallMean": 81.72,
+        "recallStd": 5.6,
+        "f1Mean": 73.93,
+        "f1Std": 4.81,
+        "fprMean": 2.98,
+        "fprStd": 1.31,
+        "runtimeMsMean": 69.02,
+        "confusionMatrix": {
+          "tp": 113,
+          "fp": 56,
+          "tn": 1831,
+          "fn": 25
+        },
+        "recallByType": {
+          "SPEND_SPIKE": 88.0,
+          "CTR_DROP": 87.5,
+          "CPA_RISE": 80.0,
+          "CONVERSION_DROP_ZERO": 100.0,
+          "ABNORMAL_CLICK_CVR": 22.2,
+          "GA4_DISCREPANCY": 100.0
+        },
+        "recallBySeverity": {
+          "mild": 67.6,
+          "moderate": 75.0,
+          "severe": 98.1
+        },
+        "selectedParamsSample": {
+          "seed": 20261214,
+          "alpha": 0.15,
+          "L": 3.8
+        }
+      },
+      {
+        "model": "Isolation Forest",
+        "precisionMean": 72.93,
+        "precisionStd": 11.84,
+        "recallMean": 63.63,
+        "recallStd": 5.87,
+        "f1Mean": 67.26,
+        "f1Std": 5.0,
+        "fprMean": 1.91,
+        "fprStd": 1.05,
+        "runtimeMsMean": 743.71,
+        "confusionMatrix": {
+          "tp": 88,
+          "fp": 36,
+          "tn": 1851,
+          "fn": 50
+        },
+        "recallByType": {
+          "SPEND_SPIKE": 88.0,
+          "CTR_DROP": 54.2,
+          "CPA_RISE": 44.0,
+          "CONVERSION_DROP_ZERO": 100.0,
+          "ABNORMAL_CLICK_CVR": 83.3,
+          "GA4_DISCREPANCY": 5.0
+        },
+        "recallBySeverity": {
+          "mild": 43.2,
+          "moderate": 70.8,
+          "severe": 71.7
+        },
+        "selectedParamsSample": {
+          "seed": 20261214,
+          "n_estimators": 150,
+          "val_score_threshold": -0.0057
+        }
+      },
+      {
+        "model": "Legacy Hybrid v1 (Z-Score)",
+        "precisionMean": 61.77,
+        "precisionStd": 9.46,
+        "recallMean": 77.4,
+        "recallStd": 5.33,
+        "f1Mean": 68.28,
+        "f1Std": 6.3,
+        "fprMean": 3.77,
+        "fprStd": 1.76,
+        "runtimeMsMean": 7.9,
+        "confusionMatrix": {
+          "tp": 107,
+          "fp": 71,
+          "tn": 1816,
+          "fn": 31
+        },
+        "recallByType": {
+          "SPEND_SPIKE": 100.0,
+          "CTR_DROP": 66.7,
+          "CPA_RISE": 24.0,
+          "CONVERSION_DROP_ZERO": 100.0,
+          "ABNORMAL_CLICK_CVR": 77.8,
+          "GA4_DISCREPANCY": 100.0
+        },
+        "recallBySeverity": {
+          "mild": 64.9,
+          "moderate": 89.6,
+          "severe": 75.5
+        },
+        "selectedParamsSample": {
+          "seed": 20261214,
+          "z_threshold": 2.5,
+          "ga4_gap_threshold_pct": 22.0
+        }
+      },
+      {
+        "model": "EWMA-Hybrid v2 (Production)",
+        "precisionMean": 74.89,
+        "precisionStd": 8.73,
+        "recallMean": 92.73,
+        "recallStd": 4.32,
+        "f1Mean": 82.55,
+        "f1Std": 5.54,
+        "fprMean": 2.39,
+        "fprStd": 1.05,
+        "runtimeMsMean": 81.26,
+        "confusionMatrix": {
+          "tp": 128,
+          "fp": 45,
+          "tn": 1842,
+          "fn": 10
+        },
+        "recallByType": {
+          "SPEND_SPIKE": 100.0,
+          "CTR_DROP": 87.5,
+          "CPA_RISE": 80.0,
+          "CONVERSION_DROP_ZERO": 100.0,
+          "ABNORMAL_CLICK_CVR": 88.9,
+          "GA4_DISCREPANCY": 100.0
+        },
+        "recallBySeverity": {
+          "mild": 75.7,
+          "moderate": 100.0,
+          "severe": 98.1
+        },
+        "selectedParamsSample": {
+          "seed": 20261214,
+          "alpha": 0.15,
+          "L": 3.8,
+          "ga4_gap_threshold_pct": 22.0
+        }
+      }
+    ],
+    "independentProductionValidation": {
+      "seeds": [
+        20261219,
+        20261220,
+        20261221
+      ],
+      "evaluatedCampaignDays": 1215,
+      "comparison": [
+        {
+          "model": "Legacy Hybrid v1 (Z-Score)",
+          "precisionMean": 60.94,
+          "recallMean": 83.67,
+          "f1Mean": 70.45,
+          "fprMean": 3.88,
+          "runtimeMsMean": 7.88,
+          "confusionMatrix": {
+            "tp": 68,
+            "fp": 44,
+            "tn": 1090,
+            "fn": 13
+          },
+          "fixedParams": {
+            "z_threshold": 2.5,
+            "ga4_gap_threshold_pct": 22.0
+          }
+        },
+        {
+          "model": "EWMA-Hybrid v2 (Production)",
+          "precisionMean": 71.74,
+          "recallMean": 87.38,
+          "f1Mean": 78.37,
+          "fprMean": 2.65,
+          "runtimeMsMean": 86.12,
+          "confusionMatrix": {
+            "tp": 71,
+            "fp": 30,
+            "tn": 1104,
+            "fn": 10
+          },
+          "fixedParams": {
+            "alpha": 0.15,
+            "L": 3.8,
+            "ga4_gap_threshold_pct": 22.0
+          }
+        }
+      ],
+      "selectedOperationalModel": "EWMA-Hybrid v2 (Production)",
+      "f1GainPctPt": 7.92,
+      "rationale": "튜닝에 전혀 사용하지 않은 독립 Holdout 3시드([20261219, 20261220, 20261221])에서 고정 파라미터 비교 결과 EWMA-Hybrid v2(F1 78.37%, FPR 2.65%)가 Legacy Hybrid v1(F1 70.45%, FPR 3.88%) 대비 +7.92%p 차이를 기록해 EWMA-Hybrid v2 (Production)을 실시간 Diagnostics 기본 모델로 채택했습니다."
+    },
+    "holdoutTimeline": [
+      {
+        "date": "2026-10-31",
+        "actual": 0,
+        "ewma": 0,
+        "hybridV1": 1,
+        "ewmaHybridV2": 0,
+        "isolationForest": 0
+      },
+      {
+        "date": "2026-11-01",
+        "actual": 0,
+        "ewma": 2,
+        "hybridV1": 1,
+        "ewmaHybridV2": 2,
+        "isolationForest": 3
+      },
+      {
+        "date": "2026-11-02",
+        "actual": 1,
+        "ewma": 1,
+        "hybridV1": 1,
+        "ewmaHybridV2": 1,
+        "isolationForest": 1
+      },
+      {
+        "date": "2026-11-03",
+        "actual": 1,
+        "ewma": 1,
+        "hybridV1": 1,
+        "ewmaHybridV2": 1,
+        "isolationForest": 1
+      },
+      {
+        "date": "2026-11-04",
+        "actual": 2,
+        "ewma": 2,
+        "hybridV1": 2,
+        "ewmaHybridV2": 2,
+        "isolationForest": 1
+      },
+      {
+        "date": "2026-11-05",
+        "actual": 1,
+        "ewma": 1,
+        "hybridV1": 1,
+        "ewmaHybridV2": 1,
+        "isolationForest": 0
+      },
+      {
+        "date": "2026-11-06",
+        "actual": 0,
+        "ewma": 0,
+        "hybridV1": 0,
+        "ewmaHybridV2": 0,
+        "isolationForest": 0
+      },
+      {
+        "date": "2026-11-07",
+        "actual": 0,
+        "ewma": 1,
+        "hybridV1": 2,
+        "ewmaHybridV2": 1,
+        "isolationForest": 1
+      },
+      {
+        "date": "2026-11-08",
+        "actual": 0,
+        "ewma": 0,
+        "hybridV1": 0,
+        "ewmaHybridV2": 0,
+        "isolationForest": 0
+      },
+      {
+        "date": "2026-11-09",
+        "actual": 0,
+        "ewma": 0,
+        "hybridV1": 0,
+        "ewmaHybridV2": 0,
+        "isolationForest": 0
+      },
+      {
+        "date": "2026-11-10",
+        "actual": 0,
+        "ewma": 0,
+        "hybridV1": 1,
+        "ewmaHybridV2": 0,
+        "isolationForest": 0
+      },
+      {
+        "date": "2026-11-11",
+        "actual": 0,
+        "ewma": 0,
+        "hybridV1": 0,
+        "ewmaHybridV2": 0,
+        "isolationForest": 0
+      },
+      {
+        "date": "2026-11-12",
+        "actual": 1,
+        "ewma": 2,
+        "hybridV1": 2,
+        "ewmaHybridV2": 2,
+        "isolationForest": 1
+      },
+      {
+        "date": "2026-11-13",
+        "actual": 1,
+        "ewma": 1,
+        "hybridV1": 1,
+        "ewmaHybridV2": 1,
+        "isolationForest": 1
+      },
+      {
+        "date": "2026-11-14",
+        "actual": 1,
+        "ewma": 1,
+        "hybridV1": 1,
+        "ewmaHybridV2": 1,
+        "isolationForest": 1
+      },
+      {
+        "date": "2026-11-15",
+        "actual": 1,
+        "ewma": 1,
+        "hybridV1": 2,
+        "ewmaHybridV2": 1,
+        "isolationForest": 1
+      },
+      {
+        "date": "2026-11-16",
+        "actual": 0,
+        "ewma": 0,
+        "hybridV1": 0,
+        "ewmaHybridV2": 0,
+        "isolationForest": 0
+      },
+      {
+        "date": "2026-11-17",
+        "actual": 1,
+        "ewma": 2,
+        "hybridV1": 0,
+        "ewmaHybridV2": 2,
+        "isolationForest": 1
+      },
+      {
+        "date": "2026-11-18",
+        "actual": 1,
+        "ewma": 0,
+        "hybridV1": 0,
+        "ewmaHybridV2": 0,
+        "isolationForest": 0
+      },
+      {
+        "date": "2026-11-19",
+        "actual": 0,
+        "ewma": 0,
+        "hybridV1": 0,
+        "ewmaHybridV2": 0,
+        "isolationForest": 0
+      },
+      {
+        "date": "2026-11-20",
+        "actual": 0,
+        "ewma": 0,
+        "hybridV1": 1,
+        "ewmaHybridV2": 0,
+        "isolationForest": 0
+      },
+      {
+        "date": "2026-11-21",
+        "actual": 0,
+        "ewma": 0,
+        "hybridV1": 1,
+        "ewmaHybridV2": 0,
+        "isolationForest": 2
+      },
+      {
+        "date": "2026-11-22",
+        "actual": 1,
+        "ewma": 1,
+        "hybridV1": 1,
+        "ewmaHybridV2": 1,
+        "isolationForest": 2
+      },
+      {
+        "date": "2026-11-23",
+        "actual": 2,
+        "ewma": 3,
+        "hybridV1": 2,
+        "ewmaHybridV2": 3,
+        "isolationForest": 2
+      },
+      {
+        "date": "2026-11-24",
+        "actual": 2,
+        "ewma": 2,
+        "hybridV1": 1,
+        "ewmaHybridV2": 2,
+        "isolationForest": 1
+      },
+      {
+        "date": "2026-11-25",
+        "actual": 2,
+        "ewma": 2,
+        "hybridV1": 2,
+        "ewmaHybridV2": 2,
+        "isolationForest": 2
+      },
+      {
+        "date": "2026-11-26",
+        "actual": 1,
+        "ewma": 1,
+        "hybridV1": 1,
+        "ewmaHybridV2": 1,
+        "isolationForest": 1
+      },
+      {
+        "date": "2026-11-27",
+        "actual": 2,
+        "ewma": 2,
+        "hybridV1": 2,
+        "ewmaHybridV2": 2,
+        "isolationForest": 1
+      },
+      {
+        "date": "2026-11-28",
+        "actual": 1,
+        "ewma": 1,
+        "hybridV1": 1,
+        "ewmaHybridV2": 1,
+        "isolationForest": 1
+      },
+      {
+        "date": "2026-11-29",
+        "actual": 1,
+        "ewma": 1,
+        "hybridV1": 1,
+        "ewmaHybridV2": 1,
+        "isolationForest": 1
+      },
+      {
+        "date": "2026-11-30",
+        "actual": 1,
+        "ewma": 1,
+        "hybridV1": 2,
+        "ewmaHybridV2": 2,
+        "isolationForest": 1
+      },
+      {
+        "date": "2026-12-01",
+        "actual": 1,
+        "ewma": 0,
+        "hybridV1": 0,
+        "ewmaHybridV2": 1,
+        "isolationForest": 1
+      },
+      {
+        "date": "2026-12-02",
+        "actual": 2,
+        "ewma": 1,
+        "hybridV1": 1,
+        "ewmaHybridV2": 1,
+        "isolationForest": 1
+      },
+      {
+        "date": "2026-12-03",
+        "actual": 1,
+        "ewma": 2,
+        "hybridV1": 1,
+        "ewmaHybridV2": 2,
+        "isolationForest": 1
+      },
+      {
+        "date": "2026-12-04",
+        "actual": 1,
+        "ewma": 1,
+        "hybridV1": 0,
+        "ewmaHybridV2": 1,
+        "isolationForest": 1
+      },
+      {
+        "date": "2026-12-05",
+        "actual": 0,
+        "ewma": 1,
+        "hybridV1": 0,
+        "ewmaHybridV2": 0,
+        "isolationForest": 2
+      },
+      {
+        "date": "2026-12-06",
+        "actual": 0,
+        "ewma": 0,
+        "hybridV1": 0,
+        "ewmaHybridV2": 0,
+        "isolationForest": 0
+      },
+      {
+        "date": "2026-12-07",
+        "actual": 0,
+        "ewma": 2,
+        "hybridV1": 1,
+        "ewmaHybridV2": 2,
+        "isolationForest": 0
+      },
+      {
+        "date": "2026-12-08",
+        "actual": 0,
+        "ewma": 2,
+        "hybridV1": 0,
+        "ewmaHybridV2": 2,
+        "isolationForest": 0
+      },
+      {
+        "date": "2026-12-09",
+        "actual": 0,
+        "ewma": 0,
+        "hybridV1": 0,
+        "ewmaHybridV2": 0,
+        "isolationForest": 0
+      },
+      {
+        "date": "2026-12-10",
+        "actual": 0,
+        "ewma": 1,
+        "hybridV1": 0,
+        "ewmaHybridV2": 1,
+        "isolationForest": 0
+      },
+      {
+        "date": "2026-12-11",
+        "actual": 0,
+        "ewma": 1,
+        "hybridV1": 1,
+        "ewmaHybridV2": 1,
+        "isolationForest": 1
+      },
+      {
+        "date": "2026-12-12",
+        "actual": 0,
+        "ewma": 0,
+        "hybridV1": 0,
+        "ewmaHybridV2": 0,
+        "isolationForest": 0
+      },
+      {
+        "date": "2026-12-13",
+        "actual": 0,
+        "ewma": 0,
+        "hybridV1": 0,
+        "ewmaHybridV2": 0,
+        "isolationForest": 0
+      },
+      {
+        "date": "2026-12-14",
+        "actual": 0,
+        "ewma": 1,
+        "hybridV1": 1,
+        "ewmaHybridV2": 1,
+        "isolationForest": 0
+      }
+    ]
+  },
+  "performanceForecast": {
+    "experimentSetup": {
+      "seed": 20261214,
+      "backtestMethod": "5-Fold Expanding-Window Rolling Origin Backtest (14-day horizon × 5 folds = 70 days out-of-sample)",
+      "leakageFreeFeatures": [
+        "사전 확정 계획 변수: daily_budget, budget_plan_ratio, dow, is_weekend, is_payday_window, channel one-hot",
+        "과거 실적 시차 변수(t-1 이하): lag1, lag7, 7일/14일 이동평균(spend, conversions, revenue, roas, ctr, cvr)"
+      ],
+      "excludedFutureLeakage": "당일(t)의 실제 spend, impressions, clicks, conversions, revenue는 입력 피처에서 완전 배제",
+      "xgboostAvailable": true
+    },
+    "targets": {
+      "spend": {
+        "target": "spend",
+        "label": "일일 광고비 (KRW)",
+        "models": [
+          {
+            "model": "Moving Average (7d)",
+            "mae": 45311.91,
+            "rmse": 62977.94,
+            "mape": 7.5,
+            "r2": 0.9152,
+            "runtimeMs": 0.5
+          },
+          {
+            "model": "Linear Regression",
+            "mae": 28913.69,
+            "rmse": 46049.52,
+            "mape": 4.71,
+            "r2": 0.9547,
+            "runtimeMs": 43.5
+          },
+          {
+            "model": "Random Forest",
+            "mae": 31925.85,
+            "rmse": 48919.95,
+            "mape": 5.24,
+            "r2": 0.9488,
+            "runtimeMs": 4120.1
+          },
+          {
+            "model": "XGBoost",
+            "mae": 29031.78,
+            "rmse": 44737.11,
+            "mape": 4.78,
+            "r2": 0.9572,
+            "runtimeMs": 2748.5
+          }
+        ],
+        "series": [
+          {
+            "date": "2026-11-10",
+            "actual": 4942956.9,
+            "movingAverage": 5622043.6,
+            "linearRegression": 5099555.6,
+            "randomForest": 5331951.4,
+            "xgboost": 5071456.7
+          },
+          {
+            "date": "2026-11-11",
+            "actual": 5211898.2,
+            "movingAverage": 5513309.6,
+            "linearRegression": 5161012.7,
+            "randomForest": 5351313.6,
+            "xgboost": 5189946.2
+          },
+          {
+            "date": "2026-11-12",
+            "actual": 5417652.0,
+            "movingAverage": 5405453.8,
+            "linearRegression": 5176626.7,
+            "randomForest": 5252834.2,
+            "xgboost": 5190475.5
+          },
+          {
+            "date": "2026-11-13",
+            "actual": 5389275.3,
+            "movingAverage": 5384816.6,
+            "linearRegression": 5190829.2,
+            "randomForest": 5300622.3,
+            "xgboost": 5218424.3
+          },
+          {
+            "date": "2026-11-14",
+            "actual": 5832191.2,
+            "movingAverage": 5401447.4,
+            "linearRegression": 5683407.6,
+            "randomForest": 5595013.7,
+            "xgboost": 5637419.4
+          },
+          {
+            "date": "2026-11-15",
+            "actual": 5668304.5,
+            "movingAverage": 5410587.2,
+            "linearRegression": 5805726.9,
+            "randomForest": 5796080.6,
+            "xgboost": 5748438.1
+          },
+          {
+            "date": "2026-11-16",
+            "actual": 5123717.7,
+            "movingAverage": 5370475.9,
+            "linearRegression": 5080244.6,
+            "randomForest": 5236449.5,
+            "xgboost": 5153234.4
+          },
+          {
+            "date": "2026-11-17",
+            "actual": 4946843.0,
+            "movingAverage": 5369428.0,
+            "linearRegression": 5023726.1,
+            "randomForest": 5181660.7,
+            "xgboost": 5042910.0
+          },
+          {
+            "date": "2026-11-18",
+            "actual": 5192734.7,
+            "movingAverage": 5369983.1,
+            "linearRegression": 5084793.3,
+            "randomForest": 5192311.4,
+            "xgboost": 5132281.9
+          },
+          {
+            "date": "2026-11-19",
+            "actual": 5286147.4,
+            "movingAverage": 5367245.5,
+            "linearRegression": 5250275.9,
+            "randomForest": 5339255.0,
+            "xgboost": 5276957.1
+          },
+          {
+            "date": "2026-11-20",
+            "actual": 5239632.6,
+            "movingAverage": 5348459.1,
+            "linearRegression": 5307111.2,
+            "randomForest": 5333224.2,
+            "xgboost": 5261625.4
+          },
+          {
+            "date": "2026-11-21",
+            "actual": 5709484.9,
+            "movingAverage": 5327081.6,
+            "linearRegression": 5774342.8,
+            "randomForest": 5753271.4,
+            "xgboost": 5809496.4
+          },
+          {
+            "date": "2026-11-22",
+            "actual": 5780064.8,
+            "movingAverage": 5309552.1,
+            "linearRegression": 5858699.0,
+            "randomForest": 5752361.1,
+            "xgboost": 5818596.1
+          },
+          {
+            "date": "2026-11-23",
+            "actual": 5332930.0,
+            "movingAverage": 5325517.9,
+            "linearRegression": 5212832.6,
+            "randomForest": 5249991.9,
+            "xgboost": 5229923.2
+          },
+          {
+            "date": "2026-11-24",
+            "actual": 5072709.8,
+            "movingAverage": 5355405.3,
+            "linearRegression": 5138836.3,
+            "randomForest": 5215442.2,
+            "xgboost": 5094476.1
+          },
+          {
+            "date": "2026-11-25",
+            "actual": 5217173.9,
+            "movingAverage": 5373386.3,
+            "linearRegression": 5164761.8,
+            "randomForest": 5229433.6,
+            "xgboost": 5218259.8
+          },
+          {
+            "date": "2026-11-26",
+            "actual": 5246478.6,
+            "movingAverage": 5376877.6,
+            "linearRegression": 5297468.0,
+            "randomForest": 5316997.9,
+            "xgboost": 5322996.4
+          },
+          {
+            "date": "2026-11-27",
+            "actual": 5187281.7,
+            "movingAverage": 5371210.7,
+            "linearRegression": 5350665.2,
+            "randomForest": 5302713.6,
+            "xgboost": 5280406.8
+          },
+          {
+            "date": "2026-11-28",
+            "actual": 6030673.5,
+            "movingAverage": 5363732.0,
+            "linearRegression": 5808664.3,
+            "randomForest": 5742949.6,
+            "xgboost": 5855435.3
+          },
+          {
+            "date": "2026-11-29",
+            "actual": 5895623.0,
+            "movingAverage": 5409616.0,
+            "linearRegression": 6021060.3,
+            "randomForest": 5893674.8,
+            "xgboost": 5941515.6
+          },
+          {
+            "date": "2026-11-30",
+            "actual": 5369654.4,
+            "movingAverage": 5426124.4,
+            "linearRegression": 5340756.8,
+            "randomForest": 5349286.8,
+            "xgboost": 5290632.1
+          },
+          {
+            "date": "2026-12-01",
+            "actual": 5544115.9,
+            "movingAverage": 5431370.7,
+            "linearRegression": 5639812.9,
+            "randomForest": 5364048.6,
+            "xgboost": 5517159.2
+          },
+          {
+            "date": "2026-12-02",
+            "actual": 5759462.5,
+            "movingAverage": 5498714.4,
+            "linearRegression": 5692520.2,
+            "randomForest": 5512052.7,
+            "xgboost": 5666762.3
+          },
+          {
+            "date": "2026-12-03",
+            "actual": 5615506.2,
+            "movingAverage": 5576184.2,
+            "linearRegression": 5797449.1,
+            "randomForest": 5551914.5,
+            "xgboost": 5718163.9
+          },
+          {
+            "date": "2026-12-04",
+            "actual": 5697704.3,
+            "movingAverage": 5628902.5,
+            "linearRegression": 5782677.0,
+            "randomForest": 5491091.6,
+            "xgboost": 5620703.0
+          },
+          {
+            "date": "2026-12-05",
+            "actual": 6311547.5,
+            "movingAverage": 5701820.0,
+            "linearRegression": 6328825.8,
+            "randomForest": 6111263.6,
+            "xgboost": 6320390.7
+          },
+          {
+            "date": "2026-12-06",
+            "actual": 5831776.6,
+            "movingAverage": 5741944.8,
+            "linearRegression": 6025323.4,
+            "randomForest": 6012487.8,
+            "xgboost": 6029495.8
+          },
+          {
+            "date": "2026-12-07",
+            "actual": 5388326.2,
+            "movingAverage": 5732823.9,
+            "linearRegression": 5282374.6,
+            "randomForest": 5325730.6,
+            "xgboost": 5245564.1
+          },
+          {
+            "date": "2026-12-08",
+            "actual": 5100217.8,
+            "movingAverage": 5735491.3,
+            "linearRegression": 5267676.3,
+            "randomForest": 5310748.2,
+            "xgboost": 5082811.4
+          },
+          {
+            "date": "2026-12-09",
+            "actual": 5299966.5,
+            "movingAverage": 5672077.3,
+            "linearRegression": 5295198.3,
+            "randomForest": 5312591.3,
+            "xgboost": 5243984.2
+          },
+          {
+            "date": "2026-12-10",
+            "actual": 5364801.2,
+            "movingAverage": 5606435.0,
+            "linearRegression": 5364514.9,
+            "randomForest": 5428495.4,
+            "xgboost": 5393865.6
+          },
+          {
+            "date": "2026-12-11",
+            "actual": 5441245.2,
+            "movingAverage": 5570620.0,
+            "linearRegression": 5426963.9,
+            "randomForest": 5458624.0,
+            "xgboost": 5430020.8
+          },
+          {
+            "date": "2026-12-12",
+            "actual": 5977178.2,
+            "movingAverage": 5533983.0,
+            "linearRegression": 5952228.8,
+            "randomForest": 5928256.0,
+            "xgboost": 5996615.4
+          },
+          {
+            "date": "2026-12-13",
+            "actual": 5878827.9,
+            "movingAverage": 5486216.0,
+            "linearRegression": 6010924.9,
+            "randomForest": 5965931.9,
+            "xgboost": 5959021.4
+          },
+          {
+            "date": "2026-12-14",
+            "actual": 5415642.7,
+            "movingAverage": 5492937.6,
+            "linearRegression": 5344567.7,
+            "randomForest": 5370408.6,
+            "xgboost": 5388718.6
+          }
+        ],
+        "featureImportance": [
+          {
+            "feature": "spend_ma7",
+            "importancePct": 49.5
+          },
+          {
+            "feature": "daily_budget",
+            "importancePct": 25.52
+          },
+          {
+            "feature": "spend_ma14",
+            "importancePct": 8.67
+          },
+          {
+            "feature": "spend_lag1",
+            "importancePct": 7.14
+          },
+          {
+            "feature": "spend_lag7",
+            "importancePct": 2.49
+          },
+          {
+            "feature": "is_weekend",
+            "importancePct": 1.26
+          },
+          {
+            "feature": "dow",
+            "importancePct": 0.92
+          },
+          {
+            "feature": "is_payday_window",
+            "importancePct": 0.84
+          }
+        ]
+      },
+      "conversions": {
+        "target": "conversions",
+        "label": "일일 전환 수 (건)",
+        "models": [
+          {
+            "model": "Moving Average (7d)",
+            "mae": 7.3,
+            "rmse": 9.82,
+            "mape": 25.42,
+            "r2": 0.7303,
+            "runtimeMs": 0.4
+          },
+          {
+            "model": "Linear Regression",
+            "mae": 6.7,
+            "rmse": 9.06,
+            "mape": 23.37,
+            "r2": 0.7702,
+            "runtimeMs": 21.4
+          },
+          {
+            "model": "Random Forest",
+            "mae": 6.87,
+            "rmse": 9.27,
+            "mape": 23.72,
+            "r2": 0.7595,
+            "runtimeMs": 4051.7
+          },
+          {
+            "model": "XGBoost",
+            "mae": 6.7,
+            "rmse": 9.02,
+            "mape": 23.29,
+            "r2": 0.7722,
+            "runtimeMs": 2894.8
+          }
+        ],
+        "series": [
+          {
+            "date": "2026-11-10",
+            "actual": 283.0,
+            "movingAverage": 322.9,
+            "linearRegression": 272.2,
+            "randomForest": 291.2,
+            "xgboost": 275.6
+          },
+          {
+            "date": "2026-11-11",
+            "actual": 274.0,
+            "movingAverage": 312.3,
+            "linearRegression": 279.0,
+            "randomForest": 293.2,
+            "xgboost": 289.9
+          },
+          {
+            "date": "2026-11-12",
+            "actual": 306.0,
+            "movingAverage": 304.1,
+            "linearRegression": 285.8,
+            "randomForest": 291.6,
+            "xgboost": 291.8
+          },
+          {
+            "date": "2026-11-13",
+            "actual": 307.0,
+            "movingAverage": 298.7,
+            "linearRegression": 292.2,
+            "randomForest": 286.4,
+            "xgboost": 303.0
+          },
+          {
+            "date": "2026-11-14",
+            "actual": 307.0,
+            "movingAverage": 300.0,
+            "linearRegression": 310.0,
+            "randomForest": 304.1,
+            "xgboost": 310.1
+          },
+          {
+            "date": "2026-11-15",
+            "actual": 303.0,
+            "movingAverage": 299.4,
+            "linearRegression": 317.1,
+            "randomForest": 306.8,
+            "xgboost": 308.1
+          },
+          {
+            "date": "2026-11-16",
+            "actual": 287.0,
+            "movingAverage": 295.6,
+            "linearRegression": 279.1,
+            "randomForest": 287.1,
+            "xgboost": 285.0
+          },
+          {
+            "date": "2026-11-17",
+            "actual": 277.0,
+            "movingAverage": 295.3,
+            "linearRegression": 276.3,
+            "randomForest": 287.5,
+            "xgboost": 287.6
+          },
+          {
+            "date": "2026-11-18",
+            "actual": 296.0,
+            "movingAverage": 294.4,
+            "linearRegression": 281.9,
+            "randomForest": 288.7,
+            "xgboost": 285.4
+          },
+          {
+            "date": "2026-11-19",
+            "actual": 314.0,
+            "movingAverage": 297.6,
+            "linearRegression": 290.3,
+            "randomForest": 296.3,
+            "xgboost": 290.2
+          },
+          {
+            "date": "2026-11-20",
+            "actual": 266.0,
+            "movingAverage": 298.7,
+            "linearRegression": 296.4,
+            "randomForest": 305.3,
+            "xgboost": 299.0
+          },
+          {
+            "date": "2026-11-21",
+            "actual": 347.0,
+            "movingAverage": 292.9,
+            "linearRegression": 317.0,
+            "randomForest": 309.8,
+            "xgboost": 307.0
+          },
+          {
+            "date": "2026-11-22",
+            "actual": 350.0,
+            "movingAverage": 298.6,
+            "linearRegression": 325.9,
+            "randomForest": 320.8,
+            "xgboost": 319.1
+          },
+          {
+            "date": "2026-11-23",
+            "actual": 268.0,
+            "movingAverage": 305.3,
+            "linearRegression": 296.8,
+            "randomForest": 308.2,
+            "xgboost": 297.3
+          },
+          {
+            "date": "2026-11-24",
+            "actual": 297.0,
+            "movingAverage": 302.6,
+            "linearRegression": 297.1,
+            "randomForest": 306.7,
+            "xgboost": 292.2
+          },
+          {
+            "date": "2026-11-25",
+            "actual": 249.0,
+            "movingAverage": 305.4,
+            "linearRegression": 303.0,
+            "randomForest": 313.2,
+            "xgboost": 304.2
+          },
+          {
+            "date": "2026-11-26",
+            "actual": 330.0,
+            "movingAverage": 298.7,
+            "linearRegression": 310.0,
+            "randomForest": 305.2,
+            "xgboost": 299.3
+          },
+          {
+            "date": "2026-11-27",
+            "actual": 269.0,
+            "movingAverage": 301.0,
+            "linearRegression": 313.7,
+            "randomForest": 308.4,
+            "xgboost": 301.7
+          },
+          {
+            "date": "2026-11-28",
+            "actual": 350.0,
+            "movingAverage": 301.4,
+            "linearRegression": 330.1,
+            "randomForest": 327.1,
+            "xgboost": 313.4
+          },
+          {
+            "date": "2026-11-29",
+            "actual": 337.0,
+            "movingAverage": 301.9,
+            "linearRegression": 333.8,
+            "randomForest": 326.7,
+            "xgboost": 322.5
+          },
+          {
+            "date": "2026-11-30",
+            "actual": 348.0,
+            "movingAverage": 300.0,
+            "linearRegression": 304.2,
+            "randomForest": 317.2,
+            "xgboost": 305.4
+          },
+          {
+            "date": "2026-12-01",
+            "actual": 378.0,
+            "movingAverage": 311.4,
+            "linearRegression": 338.8,
+            "randomForest": 316.5,
+            "xgboost": 328.2
+          },
+          {
+            "date": "2026-12-02",
+            "actual": 362.0,
+            "movingAverage": 323.0,
+            "linearRegression": 345.6,
+            "randomForest": 322.4,
+            "xgboost": 329.1
+          },
+          {
+            "date": "2026-12-03",
+            "actual": 303.0,
+            "movingAverage": 339.1,
+            "linearRegression": 347.4,
+            "randomForest": 323.1,
+            "xgboost": 325.7
+          },
+          {
+            "date": "2026-12-04",
+            "actual": 272.0,
+            "movingAverage": 335.3,
+            "linearRegression": 345.8,
+            "randomForest": 322.3,
+            "xgboost": 322.4
+          },
+          {
+            "date": "2026-12-05",
+            "actual": 384.0,
+            "movingAverage": 335.7,
+            "linearRegression": 358.6,
+            "randomForest": 324.1,
+            "xgboost": 331.7
+          },
+          {
+            "date": "2026-12-06",
+            "actual": 317.0,
+            "movingAverage": 340.6,
+            "linearRegression": 328.7,
+            "randomForest": 308.2,
+            "xgboost": 311.6
+          },
+          {
+            "date": "2026-12-07",
+            "actual": 266.0,
+            "movingAverage": 337.7,
+            "linearRegression": 289.2,
+            "randomForest": 293.6,
+            "xgboost": 273.8
+          },
+          {
+            "date": "2026-12-08",
+            "actual": 276.0,
+            "movingAverage": 326.0,
+            "linearRegression": 284.6,
+            "randomForest": 284.2,
+            "xgboost": 266.4
+          },
+          {
+            "date": "2026-12-09",
+            "actual": 267.0,
+            "movingAverage": 311.4,
+            "linearRegression": 283.3,
+            "randomForest": 281.5,
+            "xgboost": 280.1
+          },
+          {
+            "date": "2026-12-10",
+            "actual": 286.0,
+            "movingAverage": 297.9,
+            "linearRegression": 290.7,
+            "randomForest": 293.0,
+            "xgboost": 297.2
+          },
+          {
+            "date": "2026-12-11",
+            "actual": 288.0,
+            "movingAverage": 295.4,
+            "linearRegression": 296.1,
+            "randomForest": 294.1,
+            "xgboost": 295.6
+          },
+          {
+            "date": "2026-12-12",
+            "actual": 344.0,
+            "movingAverage": 297.7,
+            "linearRegression": 318.3,
+            "randomForest": 300.4,
+            "xgboost": 313.8
+          },
+          {
+            "date": "2026-12-13",
+            "actual": 365.0,
+            "movingAverage": 292.0,
+            "linearRegression": 323.5,
+            "randomForest": 306.0,
+            "xgboost": 318.9
+          },
+          {
+            "date": "2026-12-14",
+            "actual": 275.0,
+            "movingAverage": 298.9,
+            "linearRegression": 295.6,
+            "randomForest": 292.1,
+            "xgboost": 285.3
+          }
+        ],
+        "featureImportance": [
+          {
+            "feature": "conversions_ma14",
+            "importancePct": 46.0
+          },
+          {
+            "feature": "revenue_ma14",
+            "importancePct": 23.58
+          },
+          {
+            "feature": "conversions_ma7",
+            "importancePct": 10.0
+          },
+          {
+            "feature": "daily_budget",
+            "importancePct": 4.83
+          },
+          {
+            "feature": "ctr_ma7",
+            "importancePct": 1.87
+          },
+          {
+            "feature": "revenue_ma7",
+            "importancePct": 1.38
+          },
+          {
+            "feature": "ch_Naver Search",
+            "importancePct": 1.2
+          },
+          {
+            "feature": "spend_lag1",
+            "importancePct": 1.07
+          }
+        ]
+      },
+      "revenue": {
+        "target": "revenue",
+        "label": "일일 매출 (KRW)",
+        "models": [
+          {
+            "model": "Moving Average (7d)",
+            "mae": 593456.41,
+            "rmse": 803493.71,
+            "mape": 26.15,
+            "r2": 0.7402,
+            "runtimeMs": 0.3
+          },
+          {
+            "model": "Linear Regression",
+            "mae": 548469.18,
+            "rmse": 742353.9,
+            "mape": 24.08,
+            "r2": 0.7782,
+            "runtimeMs": 14.8
+          },
+          {
+            "model": "Random Forest",
+            "mae": 557574.86,
+            "rmse": 756672.73,
+            "mape": 24.25,
+            "r2": 0.7696,
+            "runtimeMs": 4187.5
+          },
+          {
+            "model": "XGBoost",
+            "mae": 550172.94,
+            "rmse": 755656.04,
+            "mape": 24.06,
+            "r2": 0.7702,
+            "runtimeMs": 2534.6
+          }
+        ],
+        "series": [
+          {
+            "date": "2026-11-10",
+            "actual": 22956042.0,
+            "movingAverage": 25765471.9,
+            "linearRegression": 21487822.2,
+            "randomForest": 23831349.9,
+            "xgboost": 22621790.2
+          },
+          {
+            "date": "2026-11-11",
+            "actual": 22000883.0,
+            "movingAverage": 24929364.1,
+            "linearRegression": 22000253.2,
+            "randomForest": 23709850.5,
+            "xgboost": 22789389.0
+          },
+          {
+            "date": "2026-11-12",
+            "actual": 23774152.0,
+            "movingAverage": 24315179.4,
+            "linearRegression": 22476371.1,
+            "randomForest": 23287216.4,
+            "xgboost": 23171333.4
+          },
+          {
+            "date": "2026-11-13",
+            "actual": 23935188.0,
+            "movingAverage": 23659117.7,
+            "linearRegression": 22964994.6,
+            "randomForest": 24005981.7,
+            "xgboost": 24249061.8
+          },
+          {
+            "date": "2026-11-14",
+            "actual": 24263447.0,
+            "movingAverage": 23739153.6,
+            "linearRegression": 24577637.8,
+            "randomForest": 24443467.3,
+            "xgboost": 24915037.9
+          },
+          {
+            "date": "2026-11-15",
+            "actual": 24191628.0,
+            "movingAverage": 23716279.7,
+            "linearRegression": 25041002.0,
+            "randomForest": 24748115.9,
+            "xgboost": 25220418.9
+          },
+          {
+            "date": "2026-11-16",
+            "actual": 22441795.0,
+            "movingAverage": 23435963.7,
+            "linearRegression": 22147091.8,
+            "randomForest": 23309420.0,
+            "xgboost": 22599951.4
+          },
+          {
+            "date": "2026-11-17",
+            "actual": 20912342.0,
+            "movingAverage": 23366162.1,
+            "linearRegression": 21890388.4,
+            "randomForest": 23297981.4,
+            "xgboost": 23000826.4
+          },
+          {
+            "date": "2026-11-18",
+            "actual": 23085600.0,
+            "movingAverage": 23074205.0,
+            "linearRegression": 22186814.7,
+            "randomForest": 23011012.6,
+            "xgboost": 22596399.5
+          },
+          {
+            "date": "2026-11-19",
+            "actual": 25445432.0,
+            "movingAverage": 23229164.6,
+            "linearRegression": 22873945.9,
+            "randomForest": 22958464.0,
+            "xgboost": 22911808.6
+          },
+          {
+            "date": "2026-11-20",
+            "actual": 20645124.0,
+            "movingAverage": 23467918.9,
+            "linearRegression": 23277719.0,
+            "randomForest": 23233457.5,
+            "xgboost": 23599469.9
+          },
+          {
+            "date": "2026-11-21",
+            "actual": 27836975.0,
+            "movingAverage": 22997909.7,
+            "linearRegression": 25020715.7,
+            "randomForest": 23974832.7,
+            "xgboost": 24066813.6
+          },
+          {
+            "date": "2026-11-22",
+            "actual": 27418945.0,
+            "movingAverage": 23508413.7,
+            "linearRegression": 25836890.5,
+            "randomForest": 25014410.7,
+            "xgboost": 25273331.6
+          },
+          {
+            "date": "2026-11-23",
+            "actual": 21566006.0,
+            "movingAverage": 23969459.0,
+            "linearRegression": 23523809.8,
+            "randomForest": 23987891.4,
+            "xgboost": 23208966.1
+          },
+          {
+            "date": "2026-11-24",
+            "actual": 23882723.0,
+            "movingAverage": 23844346.3,
+            "linearRegression": 23554001.5,
+            "randomForest": 23714602.0,
+            "xgboost": 22886228.1
+          },
+          {
+            "date": "2026-11-25",
+            "actual": 19916932.0,
+            "movingAverage": 24268686.4,
+            "linearRegression": 24016408.2,
+            "randomForest": 24344507.6,
+            "xgboost": 23753231.0
+          },
+          {
+            "date": "2026-11-26",
+            "actual": 26379877.0,
+            "movingAverage": 23816019.6,
+            "linearRegression": 24479977.9,
+            "randomForest": 23706678.5,
+            "xgboost": 23733868.4
+          },
+          {
+            "date": "2026-11-27",
+            "actual": 21144653.0,
+            "movingAverage": 23949511.7,
+            "linearRegression": 24707863.1,
+            "randomForest": 24188596.9,
+            "xgboost": 23513057.9
+          },
+          {
+            "date": "2026-11-28",
+            "actual": 28746209.0,
+            "movingAverage": 24020873.0,
+            "linearRegression": 26178375.0,
+            "randomForest": 25361572.4,
+            "xgboost": 24943849.4
+          },
+          {
+            "date": "2026-11-29",
+            "actual": 26118538.0,
+            "movingAverage": 24150763.6,
+            "linearRegression": 26451739.8,
+            "randomForest": 26029744.8,
+            "xgboost": 24844309.1
+          },
+          {
+            "date": "2026-11-30",
+            "actual": 27803096.0,
+            "movingAverage": 23964991.1,
+            "linearRegression": 24117511.2,
+            "randomForest": 24995949.8,
+            "xgboost": 23839202.5
+          },
+          {
+            "date": "2026-12-01",
+            "actual": 30078090.0,
+            "movingAverage": 24856004.0,
+            "linearRegression": 26977412.3,
+            "randomForest": 24756794.7,
+            "xgboost": 25753642.1
+          },
+          {
+            "date": "2026-12-02",
+            "actual": 28330970.0,
+            "movingAverage": 25741056.4,
+            "linearRegression": 27661413.2,
+            "randomForest": 25558545.0,
+            "xgboost": 26159099.1
+          },
+          {
+            "date": "2026-12-03",
+            "actual": 23556093.0,
+            "movingAverage": 26943061.9,
+            "linearRegression": 27706672.8,
+            "randomForest": 25431574.0,
+            "xgboost": 26127173.8
+          },
+          {
+            "date": "2026-12-04",
+            "actual": 21335775.0,
+            "movingAverage": 26539664.1,
+            "linearRegression": 27533990.9,
+            "randomForest": 25254222.4,
+            "xgboost": 25799338.8
+          },
+          {
+            "date": "2026-12-05",
+            "actual": 30670423.0,
+            "movingAverage": 26566967.3,
+            "linearRegression": 28549288.4,
+            "randomForest": 26154013.3,
+            "xgboost": 27102856.2
+          },
+          {
+            "date": "2026-12-06",
+            "actual": 25021103.0,
+            "movingAverage": 26841855.0,
+            "linearRegression": 26131755.5,
+            "randomForest": 25135396.6,
+            "xgboost": 24819113.1
+          },
+          {
+            "date": "2026-12-07",
+            "actual": 21301392.0,
+            "movingAverage": 26685078.6,
+            "linearRegression": 23075273.7,
+            "randomForest": 23023062.9,
+            "xgboost": 21618614.1
+          },
+          {
+            "date": "2026-12-08",
+            "actual": 22545756.0,
+            "movingAverage": 25756263.7,
+            "linearRegression": 22694820.5,
+            "randomForest": 22549018.3,
+            "xgboost": 21690739.9
+          },
+          {
+            "date": "2026-12-09",
+            "actual": 20975563.0,
+            "movingAverage": 24680216.0,
+            "linearRegression": 22453260.1,
+            "randomForest": 22564735.3,
+            "xgboost": 21901635.2
+          },
+          {
+            "date": "2026-12-10",
+            "actual": 22522397.0,
+            "movingAverage": 23629443.6,
+            "linearRegression": 23049469.7,
+            "randomForest": 23542722.2,
+            "xgboost": 23117782.5
+          },
+          {
+            "date": "2026-12-11",
+            "actual": 22955938.0,
+            "movingAverage": 23481772.7,
+            "linearRegression": 23297923.8,
+            "randomForest": 23564462.4,
+            "xgboost": 23240259.4
+          },
+          {
+            "date": "2026-12-12",
+            "actual": 28167567.0,
+            "movingAverage": 23713224.6,
+            "linearRegression": 25229748.1,
+            "randomForest": 24466575.0,
+            "xgboost": 24828178.8
+          },
+          {
+            "date": "2026-12-13",
+            "actual": 28189514.0,
+            "movingAverage": 23355673.7,
+            "linearRegression": 25567942.9,
+            "randomForest": 24970233.8,
+            "xgboost": 25317355.1
+          },
+          {
+            "date": "2026-12-14",
+            "actual": 21280758.0,
+            "movingAverage": 23808303.9,
+            "linearRegression": 23401807.5,
+            "randomForest": 23463256.3,
+            "xgboost": 23264825.9
+          }
+        ],
+        "featureImportance": [
+          {
+            "feature": "revenue_ma7",
+            "importancePct": 30.72
+          },
+          {
+            "feature": "revenue_ma14",
+            "importancePct": 23.24
+          },
+          {
+            "feature": "conversions_ma14",
+            "importancePct": 12.07
+          },
+          {
+            "feature": "conversions_ma7",
+            "importancePct": 11.83
+          },
+          {
+            "feature": "daily_budget",
+            "importancePct": 5.83
+          },
+          {
+            "feature": "spend_ma14",
+            "importancePct": 1.82
+          },
+          {
+            "feature": "ctr_ma7",
+            "importancePct": 1.31
+          },
+          {
+            "feature": "roas_ma7",
+            "importancePct": 1.11
+          }
+        ]
+      },
+      "roas": {
+        "target": "roas",
+        "label": "일일 ROAS (%)",
+        "models": [
+          {
+            "model": "Moving Average (7d)",
+            "mae": 92.78,
+            "rmse": 125.67,
+            "mape": 24.29,
+            "r2": 0.5881,
+            "runtimeMs": 0.5
+          },
+          {
+            "model": "Linear Regression",
+            "mae": 88.51,
+            "rmse": 120.29,
+            "mape": 22.77,
+            "r2": 0.6227,
+            "runtimeMs": 17.2
+          },
+          {
+            "model": "Random Forest",
+            "mae": 89.28,
+            "rmse": 119.97,
+            "mape": 23.02,
+            "r2": 0.6247,
+            "runtimeMs": 3556.7
+          },
+          {
+            "model": "XGBoost",
+            "mae": 92.45,
+            "rmse": 125.24,
+            "mape": 23.51,
+            "r2": 0.591,
+            "runtimeMs": 1749.3
+          }
+        ],
+        "series": [
+          {
+            "date": "2026-11-10",
+            "actual": 449.9,
+            "movingAverage": 443.4,
+            "linearRegression": 412.0,
+            "randomForest": 403.3,
+            "xgboost": 405.8
+          },
+          {
+            "date": "2026-11-11",
+            "actual": 406.6,
+            "movingAverage": 437.3,
+            "linearRegression": 416.8,
+            "randomForest": 433.3,
+            "xgboost": 429.1
+          },
+          {
+            "date": "2026-11-12",
+            "actual": 445.0,
+            "movingAverage": 436.0,
+            "linearRegression": 420.9,
+            "randomForest": 431.6,
+            "xgboost": 432.4
+          },
+          {
+            "date": "2026-11-13",
+            "actual": 426.3,
+            "movingAverage": 430.8,
+            "linearRegression": 428.3,
+            "randomForest": 431.3,
+            "xgboost": 439.3
+          },
+          {
+            "date": "2026-11-14",
+            "actual": 402.0,
+            "movingAverage": 430.9,
+            "linearRegression": 417.8,
+            "randomForest": 435.5,
+            "xgboost": 431.9
+          },
+          {
+            "date": "2026-11-15",
+            "actual": 391.3,
+            "movingAverage": 428.4,
+            "linearRegression": 418.4,
+            "randomForest": 427.1,
+            "xgboost": 420.1
+          },
+          {
+            "date": "2026-11-16",
+            "actual": 423.1,
+            "movingAverage": 423.4,
+            "linearRegression": 423.8,
+            "randomForest": 431.8,
+            "xgboost": 432.5
+          },
+          {
+            "date": "2026-11-17",
+            "actual": 426.9,
+            "movingAverage": 420.6,
+            "linearRegression": 422.5,
+            "randomForest": 431.3,
+            "xgboost": 435.9
+          },
+          {
+            "date": "2026-11-18",
+            "actual": 423.5,
+            "movingAverage": 417.3,
+            "linearRegression": 424.0,
+            "randomForest": 422.1,
+            "xgboost": 422.0
+          },
+          {
+            "date": "2026-11-19",
+            "actual": 472.1,
+            "movingAverage": 419.7,
+            "linearRegression": 425.0,
+            "randomForest": 428.1,
+            "xgboost": 430.2
+          },
+          {
+            "date": "2026-11-20",
+            "actual": 392.6,
+            "movingAverage": 423.6,
+            "linearRegression": 428.1,
+            "randomForest": 436.1,
+            "xgboost": 443.0
+          },
+          {
+            "date": "2026-11-21",
+            "actual": 467.2,
+            "movingAverage": 418.8,
+            "linearRegression": 422.9,
+            "randomForest": 435.1,
+            "xgboost": 429.2
+          },
+          {
+            "date": "2026-11-22",
+            "actual": 481.3,
+            "movingAverage": 428.1,
+            "linearRegression": 427.7,
+            "randomForest": 446.0,
+            "xgboost": 437.1
+          },
+          {
+            "date": "2026-11-23",
+            "actual": 395.6,
+            "movingAverage": 440.9,
+            "linearRegression": 441.7,
+            "randomForest": 443.4,
+            "xgboost": 436.3
+          },
+          {
+            "date": "2026-11-24",
+            "actual": 440.4,
+            "movingAverage": 437.0,
+            "linearRegression": 445.4,
+            "randomForest": 435.8,
+            "xgboost": 440.8
+          },
+          {
+            "date": "2026-11-25",
+            "actual": 354.6,
+            "movingAverage": 438.9,
+            "linearRegression": 448.1,
+            "randomForest": 435.6,
+            "xgboost": 436.2
+          },
+          {
+            "date": "2026-11-26",
+            "actual": 492.0,
+            "movingAverage": 429.1,
+            "linearRegression": 446.5,
+            "randomForest": 430.7,
+            "xgboost": 442.6
+          },
+          {
+            "date": "2026-11-27",
+            "actual": 392.9,
+            "movingAverage": 431.9,
+            "linearRegression": 445.9,
+            "randomForest": 435.1,
+            "xgboost": 435.1
+          },
+          {
+            "date": "2026-11-28",
+            "actual": 473.7,
+            "movingAverage": 432.0,
+            "linearRegression": 434.9,
+            "randomForest": 435.4,
+            "xgboost": 425.1
+          },
+          {
+            "date": "2026-11-29",
+            "actual": 450.2,
+            "movingAverage": 432.9,
+            "linearRegression": 427.1,
+            "randomForest": 435.1,
+            "xgboost": 409.9
+          },
+          {
+            "date": "2026-11-30",
+            "actual": 517.9,
+            "movingAverage": 428.5,
+            "linearRegression": 443.6,
+            "randomForest": 453.0,
+            "xgboost": 442.5
+          },
+          {
+            "date": "2026-12-01",
+            "actual": 519.0,
+            "movingAverage": 445.9,
+            "linearRegression": 466.1,
+            "randomForest": 448.7,
+            "xgboost": 474.0
+          },
+          {
+            "date": "2026-12-02",
+            "actual": 482.1,
+            "movingAverage": 457.2,
+            "linearRegression": 471.4,
+            "randomForest": 453.9,
+            "xgboost": 456.8
+          },
+          {
+            "date": "2026-12-03",
+            "actual": 408.2,
+            "movingAverage": 475.4,
+            "linearRegression": 465.0,
+            "randomForest": 444.7,
+            "xgboost": 439.9
+          },
+          {
+            "date": "2026-12-04",
+            "actual": 381.8,
+            "movingAverage": 463.4,
+            "linearRegression": 462.5,
+            "randomForest": 435.3,
+            "xgboost": 432.1
+          },
+          {
+            "date": "2026-12-05",
+            "actual": 490.5,
+            "movingAverage": 461.8,
+            "linearRegression": 443.3,
+            "randomForest": 417.5,
+            "xgboost": 421.2
+          },
+          {
+            "date": "2026-12-06",
+            "actual": 421.2,
+            "movingAverage": 464.2,
+            "linearRegression": 427.9,
+            "randomForest": 410.2,
+            "xgboost": 398.5
+          },
+          {
+            "date": "2026-12-07",
+            "actual": 382.1,
+            "movingAverage": 460.1,
+            "linearRegression": 430.4,
+            "randomForest": 411.5,
+            "xgboost": 409.0
+          },
+          {
+            "date": "2026-12-08",
+            "actual": 440.0,
+            "movingAverage": 440.7,
+            "linearRegression": 422.9,
+            "randomForest": 413.0,
+            "xgboost": 407.5
+          },
+          {
+            "date": "2026-12-09",
+            "actual": 375.5,
+            "movingAverage": 429.4,
+            "linearRegression": 419.5,
+            "randomForest": 390.8,
+            "xgboost": 394.6
+          },
+          {
+            "date": "2026-12-10",
+            "actual": 418.0,
+            "movingAverage": 414.2,
+            "linearRegression": 423.0,
+            "randomForest": 412.6,
+            "xgboost": 404.8
+          },
+          {
+            "date": "2026-12-11",
+            "actual": 407.7,
+            "movingAverage": 415.6,
+            "linearRegression": 425.0,
+            "randomForest": 426.7,
+            "xgboost": 405.0
+          },
+          {
+            "date": "2026-12-12",
+            "actual": 463.7,
+            "movingAverage": 419.3,
+            "linearRegression": 417.1,
+            "randomForest": 429.5,
+            "xgboost": 417.0
+          },
+          {
+            "date": "2026-12-13",
+            "actual": 489.2,
+            "movingAverage": 415.4,
+            "linearRegression": 419.3,
+            "randomForest": 424.4,
+            "xgboost": 413.3
+          },
+          {
+            "date": "2026-12-14",
+            "actual": 392.8,
+            "movingAverage": 425.2,
+            "linearRegression": 434.3,
+            "randomForest": 434.1,
+            "xgboost": 437.4
+          }
+        ],
+        "featureImportance": [
+          {
+            "feature": "roas_ma14",
+            "importancePct": 38.68
+          },
+          {
+            "feature": "roas_ma7",
+            "importancePct": 17.31
+          },
+          {
+            "feature": "ctr_ma7",
+            "importancePct": 14.6
+          },
+          {
+            "feature": "cvr_ma7",
+            "importancePct": 4.56
+          },
+          {
+            "feature": "roas_lag7",
+            "importancePct": 2.23
+          },
+          {
+            "feature": "revenue_ma14",
+            "importancePct": 2.2
+          },
+          {
+            "feature": "revenue_ma7",
+            "importancePct": 2.14
+          },
+          {
+            "feature": "conversions_lag1",
+            "importancePct": 1.39
+          }
+        ]
+      }
+    }
+  },
+  "budgetOptimization": {
+    "problemFormulation": {
+      "objective": "Maximize Σ α_i · (B · w_i)^(β_i) (정규화 비중 변수 w_i = b_i / B, 해석적 Gradient 제공)",
+      "constraints": [
+        "총예산 제약: Σ w_i = 1 (총액 ₩36,208,399)",
+        "매체별 하한·상한 제약: 기존 매체 예산의 50% ≤ b_i ≤ 180%",
+        "최소 통합 ROAS 제약: Simulated Portfolio ROAS ≥ 350%"
+      ],
+      "solver": "SciPy optimize.minimize (SLSQP + Analytic Jacobian + 7-Start Multi-Start Verification)",
+      "solverStatus": "CONVERGED_MULTISTART",
+      "solverConverged": true,
+      "solverMessage": "Optimization terminated successfully (7개 다중 초기값 중 7개 수렴, 초기값 간 해 편차 0.0원)",
+      "multiStartSpreadKrw": 0.0,
+      "multiStartLogs": [
+        {
+          "initialPoint": "equal",
+          "converged": true,
+          "constraintsSatisfied": true,
+          "maxConstraintViolation": 0.0,
+          "expectedRevenue": 174943335.0,
+          "iterations": 5
+        },
+        {
+          "initialPoint": "baseline",
+          "converged": true,
+          "constraintsSatisfied": true,
+          "maxConstraintViolation": 0.0,
+          "expectedRevenue": 174943335.0,
+          "iterations": 5
+        },
+        {
+          "initialPoint": "proportional",
+          "converged": true,
+          "constraintsSatisfied": true,
+          "maxConstraintViolation": 0.0,
+          "expectedRevenue": 174943335.0,
+          "iterations": 6
+        },
+        {
+          "initialPoint": "random_1",
+          "converged": true,
+          "constraintsSatisfied": true,
+          "maxConstraintViolation": 0.0,
+          "expectedRevenue": 174943335.0,
+          "iterations": 5
+        },
+        {
+          "initialPoint": "random_2",
+          "converged": true,
+          "constraintsSatisfied": true,
+          "maxConstraintViolation": 0.0,
+          "expectedRevenue": 174943335.0,
+          "iterations": 6
+        },
+        {
+          "initialPoint": "random_3",
+          "converged": true,
+          "constraintsSatisfied": true,
+          "maxConstraintViolation": 0.0,
+          "expectedRevenue": 174943335.0,
+          "iterations": 5
+        },
+        {
+          "initialPoint": "random_4",
+          "converged": true,
+          "constraintsSatisfied": true,
+          "maxConstraintViolation": 0.0,
+          "expectedRevenue": 174943335.0,
+          "iterations": 5
+        }
+      ]
+    },
+    "channelParameters": [
+      {
+        "channel": "Google Ads",
+        "beta": 0.8606,
+        "baselineWeeklySpend": 9226241.0,
+        "baselineRoas": 596.31,
+        "uncertaintyHalfWidthPct": 3.3
+      },
+      {
+        "channel": "Meta Ads",
+        "beta": 0.8567,
+        "baselineWeeklySpend": 13298436.0,
+        "baselineRoas": 396.49,
+        "uncertaintyHalfWidthPct": 2.27
+      },
+      {
+        "channel": "Naver Search",
+        "beta": 0.8438,
+        "baselineWeeklySpend": 8793364.0,
+        "baselineRoas": 447.87,
+        "uncertaintyHalfWidthPct": 2.49
+      },
+      {
+        "channel": "Kakao Moment",
+        "beta": 0.8729,
+        "baselineWeeklySpend": 4890358.0,
+        "baselineRoas": 328.82,
+        "uncertaintyHalfWidthPct": 2.75
+      }
+    ],
+    "strategies": [
+      {
+        "strategy": "균등 배분 (Equal Split)",
+        "totalBudget": 36208399.0,
+        "expectedRevenue": 159959390.0,
+        "expectedRevenueCi95Low": 157610863.0,
+        "expectedRevenueCi95High": 162307918.0,
+        "expectedConversions": 2018.6,
+        "expectedRoas": 441.77,
+        "expectedCpa": 17938.0,
+        "constraintCheck": {
+          "constraintsSatisfied": false,
+          "budgetErrorRatio": 0.0,
+          "maxConstraintViolation": 0.00688943,
+          "boundViolations": [
+            "Kakao Moment 상한 초과"
+          ],
+          "roasShortfallPctPt": 0.0
+        },
+        "channels": [
+          {
+            "channel": "Google Ads",
+            "budget": 9052100.0,
+            "sharePct": 25.0,
+            "expectedRevenue": 54129946.0,
+            "expectedConversions": 629.5,
+            "expectedRoas": 597.98,
+            "expectedCpa": 14380.0
+          },
+          {
+            "channel": "Meta Ads",
+            "budget": 9052100.0,
+            "sharePct": 25.0,
+            "expectedRevenue": 37933721.0,
+            "expectedConversions": 504.6,
+            "expectedRoas": 419.06,
+            "expectedCpa": 17937.0
+          },
+          {
+            "channel": "Naver Search",
+            "budget": 9052100.0,
+            "sharePct": 25.0,
+            "expectedRevenue": 40350181.0,
+            "expectedConversions": 500.6,
+            "expectedRoas": 445.75,
+            "expectedCpa": 18081.0
+          },
+          {
+            "channel": "Kakao Moment",
+            "budget": 9052100.0,
+            "sharePct": 25.0,
+            "expectedRevenue": 27545543.0,
+            "expectedConversions": 383.8,
+            "expectedRoas": 304.3,
+            "expectedCpa": 23586.0
+          }
+        ]
+      },
+      {
+        "strategy": "기존 배분 유지 (Baseline)",
+        "totalBudget": 36208399.0,
+        "expectedRevenue": 163232253.0,
+        "expectedRevenueCi95Low": 160805819.0,
+        "expectedRevenueCi95High": 165658687.0,
+        "expectedConversions": 2054.3,
+        "expectedRoas": 450.81,
+        "expectedCpa": 17626.0,
+        "constraintCheck": {
+          "constraintsSatisfied": true,
+          "budgetErrorRatio": 0.0,
+          "maxConstraintViolation": 0.0,
+          "boundViolations": [],
+          "roasShortfallPctPt": 0.0
+        },
+        "channels": [
+          {
+            "channel": "Google Ads",
+            "budget": 9226241.0,
+            "sharePct": 25.48,
+            "expectedRevenue": 55024925.0,
+            "expectedConversions": 639.9,
+            "expectedRoas": 596.4,
+            "expectedCpa": 14418.0
+          },
+          {
+            "channel": "Meta Ads",
+            "budget": 13298436.0,
+            "sharePct": 36.73,
+            "expectedRevenue": 52739771.0,
+            "expectedConversions": 701.6,
+            "expectedRoas": 396.59,
+            "expectedCpa": 18954.0
+          },
+          {
+            "channel": "Naver Search",
+            "budget": 8793364.0,
+            "sharePct": 24.29,
+            "expectedRevenue": 39374807.0,
+            "expectedConversions": 488.5,
+            "expectedRoas": 447.78,
+            "expectedCpa": 17999.0
+          },
+          {
+            "channel": "Kakao Moment",
+            "budget": 4890358.0,
+            "sharePct": 13.51,
+            "expectedRevenue": 16092751.0,
+            "expectedConversions": 224.2,
+            "expectedRoas": 329.07,
+            "expectedCpa": 21811.0
+          }
+        ]
+      },
+      {
+        "strategy": "기존 매출 비례 배분 (Proportional)",
+        "totalBudget": 36208399.0,
+        "expectedRevenue": 168644598.0,
+        "expectedRevenueCi95Low": 165896519.0,
+        "expectedRevenueCi95High": 171392678.0,
+        "expectedConversions": 2098.9,
+        "expectedRoas": 465.76,
+        "expectedCpa": 17251.0,
+        "constraintCheck": {
+          "constraintsSatisfied": true,
+          "budgetErrorRatio": 0.0,
+          "maxConstraintViolation": 0.0,
+          "boundViolations": [],
+          "roasShortfallPctPt": 0.0
+        },
+        "channels": [
+          {
+            "channel": "Google Ads",
+            "budget": 12205781.0,
+            "sharePct": 33.71,
+            "expectedRevenue": 70009574.0,
+            "expectedConversions": 814.1,
+            "expectedRoas": 573.58,
+            "expectedCpa": 14992.0
+          },
+          {
+            "channel": "Meta Ads",
+            "budget": 11697726.0,
+            "sharePct": 32.31,
+            "expectedRevenue": 47252064.0,
+            "expectedConversions": 628.6,
+            "expectedRoas": 403.94,
+            "expectedCpa": 18609.0
+          },
+          {
+            "channel": "Naver Search",
+            "budget": 8737340.0,
+            "sharePct": 24.13,
+            "expectedRevenue": 39163023.0,
+            "expectedConversions": 485.9,
+            "expectedRoas": 448.23,
+            "expectedCpa": 17981.0
+          },
+          {
+            "channel": "Kakao Moment",
+            "budget": 3567553.0,
+            "sharePct": 9.85,
+            "expectedRevenue": 12219937.0,
+            "expectedConversions": 170.3,
+            "expectedRoas": 342.53,
+            "expectedCpa": 20954.0
+          }
+        ]
+      },
+      {
+        "strategy": "SciPy SLSQP 수리 최적화 (Scaled + Analytic Grad)",
+        "totalBudget": 36208399.0,
+        "expectedRevenue": 174943335.0,
+        "expectedRevenueCi95Low": 171655419.0,
+        "expectedRevenueCi95High": 178231250.0,
+        "expectedConversions": 2141.0,
+        "expectedRoas": 483.16,
+        "expectedCpa": 16912.0,
+        "constraintCheck": {
+          "constraintsSatisfied": true,
+          "budgetErrorRatio": 0.0,
+          "maxConstraintViolation": 0.0,
+          "boundViolations": [],
+          "roasShortfallPctPt": 0.0
+        },
+        "channels": [
+          {
+            "channel": "Google Ads",
+            "budget": 16607234.0,
+            "sharePct": 45.87,
+            "expectedRevenue": 91252963.0,
+            "expectedConversions": 1061.2,
+            "expectedRoas": 549.48,
+            "expectedCpa": 15650.0
+          },
+          {
+            "channel": "Meta Ads",
+            "budget": 7230561.0,
+            "sharePct": 19.97,
+            "expectedRevenue": 31291828.0,
+            "expectedConversions": 416.3,
+            "expectedRoas": 432.77,
+            "expectedCpa": 17369.0
+          },
+          {
+            "channel": "Naver Search",
+            "budget": 9925425.0,
+            "sharePct": 27.41,
+            "expectedRevenue": 43611127.0,
+            "expectedConversions": 541.1,
+            "expectedRoas": 439.39,
+            "expectedCpa": 18343.0
+          },
+          {
+            "channel": "Kakao Moment",
+            "budget": 2445179.0,
+            "sharePct": 6.75,
+            "expectedRevenue": 8787417.0,
+            "expectedConversions": 122.4,
+            "expectedRoas": 359.38,
+            "expectedCpa": 19971.0
+          }
+        ]
+      }
+    ],
+    "liftSummary": {
+      "simulatedRevenueDiffVsBaselinePct": 7.17,
+      "simulatedRevenueDiffVsProportionalPct": 3.73,
+      "simulatedRevenueDiffVsEqualPct": 9.37,
+      "note": "본 백분율은 과거 데이터에 적합한 수확체감 모형 내 기대 매출 차이이며, 실제 광고 집행 성과 개선을 보장하지 않습니다."
+    },
+    "efficientFrontier": [
+      {
+        "budgetMultiplier": "70%",
+        "totalBudgetMan": 2535.0,
+        "baselineRevenueMan": 12026.0,
+        "optimizedRevenueMan": 13204.0,
+        "baselineRoas": 474.49,
+        "optimizedRoas": 520.94
+      },
+      {
+        "budgetMultiplier": "85%",
+        "totalBudgetMan": 3078.0,
+        "baselineRevenueMan": 14202.0,
+        "optimizedRevenueMan": 15449.0,
+        "baselineRoas": 461.45,
+        "optimizedRoas": 501.96
+      },
+      {
+        "budgetMultiplier": "100%",
+        "totalBudgetMan": 3621.0,
+        "baselineRevenueMan": 16323.0,
+        "optimizedRevenueMan": 17494.0,
+        "baselineRoas": 450.81,
+        "optimizedRoas": 483.16
+      },
+      {
+        "budgetMultiplier": "114%",
+        "totalBudgetMan": 4164.0,
+        "baselineRevenueMan": 18399.0,
+        "optimizedRevenueMan": 19738.0,
+        "baselineRoas": 441.86,
+        "optimizedRoas": 474.01
+      },
+      {
+        "budgetMultiplier": "130%",
+        "totalBudgetMan": 4707.0,
+        "baselineRevenueMan": 20436.0,
+        "optimizedRevenueMan": 21936.0,
+        "baselineRoas": 434.16,
+        "optimizedRoas": 466.02
+      },
+      {
+        "budgetMultiplier": "150%",
+        "totalBudgetMan": 5431.0,
+        "baselineRevenueMan": 23101.0,
+        "optimizedRevenueMan": 24809.0,
+        "baselineRoas": 425.33,
+        "optimizedRoas": 456.78
+      }
+    ],
+    "assumptionsAndDisclaimer": [
+      "본 결과는 과거 관측 데이터에 Power-law 수확체감 함수를 적합한 수학적 시뮬레이션이며, 실제 광고 집행 성과가 아닙니다.",
+      "매체 간 상호작용(시너지·이월 효과), 경쟁 입찰 변동, 소재 피로도는 고정 가정(ceteris paribus)을 따릅니다.",
+      "표시된 95% 신뢰구간은 주간 표본 부트스트랩(B=200) 기반 추정의 불확실성 범위입니다."
+    ]
+  },
+  "abTesting": {
+    "statsmodelsAvailable": true,
+    "hypotheses": {
+      "null": "H₀: 동일 캠페인 내 소재 A와 소재 B의 모비율(CTR 또는 CVR)에 차이가 없다 (p_A = p_B)",
+      "alternative": "H₁: 소재 A와 소재 B의 모비율에 유의한 차이가 존재한다 (p_A ≠ p_B, 양측 검정 α=0.05)"
+    },
+    "observationalDisclaimer": "주의: 본 분석에 사용된 소재별 집계 데이터는 매체 알고리즘에 의해 노출이 자동 분배된 관찰 데이터이며 무작위 배정(RCT)이 보장되지 않습니다. 따라서 p-value < 0.05 결과가 나타나더라도 소재의 순수 인과효과로 단정할 수 없으며, 의사결정 전 매체 A/B 분할 실험(Split Test)을 통한 재검증이 필요합니다.",
+    "campaignCreativeComparisons": [
+      {
+        "channel": "Google Ads",
+        "campaignName": "Google_PMax_신규유입_겨울시즌",
+        "ctrTest": {
+          "metric": "CTR",
+          "groupA": {
+            "name": "겨울 신상 룩북 배너 1:1",
+            "trials": 2334506,
+            "successes": 47890,
+            "ratePct": 2.051
+          },
+          "groupB": {
+            "name": "15초 쇼츠 착용컷 영상",
+            "trials": 1919041,
+            "successes": 39477,
+            "ratePct": 2.057
+          },
+          "absoluteDiffPctPt": 0.006,
+          "relativeLiftPct": 0.28,
+          "zStatistic": 0.414,
+          "pValue": 0.678773,
+          "significantAt05": false,
+          "ci95PctPt": [
+            -0.021,
+            0.033
+          ],
+          "cohensH": 0.0004,
+          "achievedPower": 0.0699,
+          "requiredSamplePerGroup80Power": 96412286,
+          "method": "statsmodels Two-Proportion Z-Test & NormalIndPower"
+        },
+        "cvrTest": {
+          "metric": "CVR",
+          "groupA": {
+            "name": "겨울 신상 룩북 배너 1:1",
+            "trials": 47890,
+            "successes": 1457,
+            "ratePct": 3.042
+          },
+          "groupB": {
+            "name": "15초 쇼츠 착용컷 영상",
+            "trials": 39477,
+            "successes": 1216,
+            "ratePct": 3.08
+          },
+          "absoluteDiffPctPt": 0.038,
+          "relativeLiftPct": 1.25,
+          "zStatistic": 0.324,
+          "pValue": 0.746235,
+          "significantAt05": false,
+          "ci95PctPt": [
+            -0.192,
+            0.267
+          ],
+          "cohensH": 0.0022,
+          "achievedPower": 0.0621,
+          "requiredSamplePerGroup80Power": 3245544,
+          "method": "statsmodels Two-Proportion Z-Test & NormalIndPower"
+        }
+      },
+      {
+        "channel": "Google Ads",
+        "campaignName": "Google_브랜드검색_핵심키워드",
+        "ctrTest": {
+          "metric": "CTR",
+          "groupA": {
+            "name": "공식몰 단독 혜택 검색문구 A",
+            "trials": 884057,
+            "successes": 59994,
+            "ratePct": 6.786
+          },
+          "groupB": {
+            "name": "오늘출발 무료배송 검색문구 B",
+            "trials": 585898,
+            "successes": 39592,
+            "ratePct": 6.757
+          },
+          "absoluteDiffPctPt": -0.029,
+          "relativeLiftPct": -0.42,
+          "zStatistic": -0.678,
+          "pValue": 0.497477,
+          "significantAt05": false,
+          "ci95PctPt": [
+            -0.112,
+            0.054
+          ],
+          "cohensH": -0.0011,
+          "achievedPower": 0.1042,
+          "requiredSamplePerGroup80Power": 12011767,
+          "method": "statsmodels Two-Proportion Z-Test & NormalIndPower"
+        },
+        "cvrTest": {
+          "metric": "CVR",
+          "groupA": {
+            "name": "공식몰 단독 혜택 검색문구 A",
+            "trials": 59994,
+            "successes": 3415,
+            "ratePct": 5.692
+          },
+          "groupB": {
+            "name": "오늘출발 무료배송 검색문구 B",
+            "trials": 39592,
+            "successes": 2249,
+            "ratePct": 5.68
+          },
+          "absoluteDiffPctPt": -0.012,
+          "relativeLiftPct": -0.21,
+          "zStatistic": -0.079,
+          "pValue": 0.937307,
+          "significantAt05": false,
+          "ci95PctPt": [
+            -0.306,
+            0.282
+          ],
+          "cohensH": -0.0005,
+          "achievedPower": 0.0507,
+          "requiredSamplePerGroup80Power": 60508815,
+          "method": "statsmodels Two-Proportion Z-Test & NormalIndPower"
+        }
+      },
+      {
+        "channel": "Kakao Moment",
+        "campaignName": "Kakao_비즈보드_리마케팅",
+        "ctrTest": {
+          "metric": "CTR",
+          "groupA": {
+            "name": "비즈보드 단독쿠폰 배너",
+            "trials": 1671232,
+            "successes": 28659,
+            "ratePct": 1.715
+          },
+          "groupB": {
+            "name": "비즈보드 마감임박 오브젝트형",
+            "trials": 1116663,
+            "successes": 19039,
+            "ratePct": 1.705
+          },
+          "absoluteDiffPctPt": -0.01,
+          "relativeLiftPct": -0.57,
+          "zStatistic": -0.622,
+          "pValue": 0.534213,
+          "significantAt05": false,
+          "ci95PctPt": [
+            -0.041,
+            0.021
+          ],
+          "cohensH": -0.0008,
+          "achievedPower": 0.0953,
+          "requiredSamplePerGroup80Power": 27181220,
+          "method": "statsmodels Two-Proportion Z-Test & NormalIndPower"
+        },
+        "cvrTest": {
+          "metric": "CVR",
+          "groupA": {
+            "name": "비즈보드 단독쿠폰 배너",
+            "trials": 28659,
+            "successes": 1021,
+            "ratePct": 3.563
+          },
+          "groupB": {
+            "name": "비즈보드 마감임박 오브젝트형",
+            "trials": 19039,
+            "successes": 680,
+            "ratePct": 3.572
+          },
+          "absoluteDiffPctPt": 0.009,
+          "relativeLiftPct": 0.25,
+          "zStatistic": 0.052,
+          "pValue": 0.95844,
+          "significantAt05": false,
+          "ci95PctPt": [
+            -0.331,
+            0.349
+          ],
+          "cohensH": 0.0005,
+          "achievedPower": 0.0503,
+          "requiredSamplePerGroup80Power": 66141744,
+          "method": "statsmodels Two-Proportion Z-Test & NormalIndPower"
+        }
+      },
+      {
+        "channel": "Meta Ads",
+        "campaignName": "Meta_ASC_베스트셀러_전환",
+        "ctrTest": {
+          "metric": "CTR",
+          "groupA": {
+            "name": "UGC 후기 릴스 9:16 v3",
+            "trials": 2796211,
+            "successes": 67072,
+            "ratePct": 2.399
+          },
+          "groupB": {
+            "name": "전후비교 카드뉴스 캐러셀",
+            "trials": 2287600,
+            "successes": 54948,
+            "ratePct": 2.402
+          },
+          "absoluteDiffPctPt": 0.003,
+          "relativeLiftPct": 0.14,
+          "zStatistic": 0.243,
+          "pValue": 0.807824,
+          "significantAt05": false,
+          "ci95PctPt": [
+            -0.023,
+            0.03
+          ],
+          "cohensH": 0.0002,
+          "achievedPower": 0.0568,
+          "requiredSamplePerGroup80Power": 333870293,
+          "method": "statsmodels Two-Proportion Z-Test & NormalIndPower"
+        },
+        "cvrTest": {
+          "metric": "CVR",
+          "groupA": {
+            "name": "UGC 후기 릴스 9:16 v3",
+            "trials": 67072,
+            "successes": 2793,
+            "ratePct": 4.164
+          },
+          "groupB": {
+            "name": "전후비교 카드뉴스 캐러셀",
+            "trials": 54948,
+            "successes": 2291,
+            "ratePct": 4.169
+          },
+          "absoluteDiffPctPt": 0.005,
+          "relativeLiftPct": 0.13,
+          "zStatistic": 0.045,
+          "pValue": 0.963825,
+          "significantAt05": false,
+          "ci95PctPt": [
+            -0.22,
+            0.231
+          ],
+          "cohensH": 0.0003,
+          "achievedPower": 0.0502,
+          "requiredSamplePerGroup80Power": 230509000,
+          "method": "statsmodels Two-Proportion Z-Test & NormalIndPower"
+        }
+      },
+      {
+        "channel": "Meta Ads",
+        "campaignName": "Meta_리타겟팅_장바구니이탈",
+        "ctrTest": {
+          "metric": "CTR",
+          "groupA": {
+            "name": "첫구매 15% 쿠폰 다이나믹 배너",
+            "trials": 1062493,
+            "successes": 30724,
+            "ratePct": 2.892
+          },
+          "groupB": {
+            "name": "재입고 알림 리마인드 이미지",
+            "trials": 577622,
+            "successes": 16787,
+            "ratePct": 2.906
+          },
+          "absoluteDiffPctPt": 0.015,
+          "relativeLiftPct": 0.5,
+          "zStatistic": 0.53,
+          "pValue": 0.595988,
+          "significantAt05": false,
+          "ci95PctPt": [
+            -0.039,
+            0.068
+          ],
+          "cohensH": 0.0009,
+          "achievedPower": 0.0828,
+          "requiredSamplePerGroup80Power": 20912120,
+          "method": "statsmodels Two-Proportion Z-Test & NormalIndPower"
+        },
+        "cvrTest": {
+          "metric": "CVR",
+          "groupA": {
+            "name": "첫구매 15% 쿠폰 다이나믹 배너",
+            "trials": 30724,
+            "successes": 1581,
+            "ratePct": 5.146
+          },
+          "groupB": {
+            "name": "재입고 알림 리마인드 이미지",
+            "trials": 16787,
+            "successes": 862,
+            "ratePct": 5.135
+          },
+          "absoluteDiffPctPt": -0.011,
+          "relativeLiftPct": -0.21,
+          "zStatistic": -0.051,
+          "pValue": 0.959032,
+          "significantAt05": false,
+          "ci95PctPt": [
+            -0.426,
+            0.404
+          ],
+          "cohensH": -0.0005,
+          "achievedPower": 0.0503,
+          "requiredSamplePerGroup80Power": 64561746,
+          "method": "statsmodels Two-Proportion Z-Test & NormalIndPower"
+        }
+      },
+      {
+        "channel": "Naver Search",
+        "campaignName": "Naver_파워링크_카테고리핵심",
+        "ctrTest": {
+          "metric": "CTR",
+          "groupA": {
+            "name": "파워링크 리뷰 4.9 강조 텍스트 B",
+            "trials": 615955,
+            "successes": 31167,
+            "ratePct": 5.06
+          },
+          "groupB": {
+            "name": "파워링크 정품보증 텍스트 A",
+            "trials": 612155,
+            "successes": 31280,
+            "ratePct": 5.11
+          },
+          "absoluteDiffPctPt": 0.05,
+          "relativeLiftPct": 0.99,
+          "zStatistic": 1.258,
+          "pValue": 0.20846,
+          "significantAt05": false,
+          "ci95PctPt": [
+            -0.028,
+            0.128
+          ],
+          "cohensH": 0.0023,
+          "achievedPower": 0.2419,
+          "requiredSamplePerGroup80Power": 3046367,
+          "method": "statsmodels Two-Proportion Z-Test & NormalIndPower"
+        },
+        "cvrTest": {
+          "metric": "CVR",
+          "groupA": {
+            "name": "파워링크 리뷰 4.9 강조 텍스트 B",
+            "trials": 31167,
+            "successes": 1646,
+            "ratePct": 5.281
+          },
+          "groupB": {
+            "name": "파워링크 정품보증 텍스트 A",
+            "trials": 31280,
+            "successes": 1655,
+            "ratePct": 5.291
+          },
+          "absoluteDiffPctPt": 0.01,
+          "relativeLiftPct": 0.18,
+          "zStatistic": 0.054,
+          "pValue": 0.956831,
+          "significantAt05": false,
+          "ci95PctPt": [
+            -0.341,
+            0.361
+          ],
+          "cohensH": 0.0004,
+          "achievedPower": 0.0503,
+          "requiredSamplePerGroup80Power": 83636818,
+          "method": "statsmodels Two-Proportion Z-Test & NormalIndPower"
+        }
+      }
+    ]
+  },
+  "agentEvaluation": {
+    "evaluationPolicy": "방식 A(일반 LLM)와 방식 C(Tool-Calling Agent) 모두 동일한 최근 14일 전체 데이터 정보 범위를 공정하게 제공하며, 실제 운영 도구·탐지기를 호출해 얻은 자연어 응답에서 수치·지표명·단위·엔티티를 파싱하여 독립 계산된 Ground Truth와 대조합니다. 외부 유료 LLM API 키 미설정 또는 미승인 시 방식 A·C는 임의 결과를 생성하지 않고 NOT_EXECUTED로 표기합니다.",
+    "liveApiKeyDetected": false,
+    "liveEvalCliCommand": "python research/agent_evaluation.py --run-live-llm --max-cost-usd 0.10",
+    "questionCount": 12,
+    "comparison": [
+      {
+        "method": "A. 일반 LLM (No Tools)",
+        "status": "NOT_EXECUTED",
+        "statusReason": "실제 LLM API 키가 미설정되어 임의 수치를 생성하지 않고 미실행 상태로 표시했습니다.",
+        "numericAccuracyPct": null,
+        "evidenceAlignmentPct": null,
+        "unsupportedClaimRatePct": null,
+        "toolSelectionAccuracyPct": null,
+        "avgLatencyMs": null,
+        "totalTokens": null,
+        "apiCostUsd": null,
+        "recommendationQuality": "미실행 (OPENAI_API_KEY 설정 후 --run-live-llm 실행 가능)"
+      },
+      {
+        "method": "B. 결정론적 분석 엔진 (Deterministic Core)",
+        "status": "EXECUTED",
+        "statusReason": "실제 도구 실행(집계·EWMA-Hybrid v2 탐지 포함)으로 12문항(기본 10 + 업로드 커스텀 2)을 독립 Ground Truth와 자동 파싱 대조 완료 (Seed 20261214).",
+        "numericAccuracyPct": 91.7,
+        "evidenceAlignmentPct": 100.0,
+        "unsupportedClaimRatePct": 0.0,
+        "toolSelectionAccuracyPct": 100.0,
+        "avgLatencyMs": 60.73,
+        "totalTokens": 0,
+        "apiCostUsd": 0.0,
+        "recommendationQuality": "실제 도구 출력 기반 정량 근거 확보 (자유 문맥 추론은 LLM 결합 시 확장)"
+      },
+      {
+        "method": "C. Tool-Calling AI 에이전트 (Dynamic LLM + Deterministic Tools)",
+        "status": "NOT_EXECUTED",
+        "statusReason": "실제 LLM API 키가 미설정되어 임의 수치를 생성하지 않고 미실행 상태로 표시했습니다.",
+        "numericAccuracyPct": null,
+        "evidenceAlignmentPct": null,
+        "unsupportedClaimRatePct": null,
+        "toolSelectionAccuracyPct": null,
+        "avgLatencyMs": null,
+        "totalTokens": null,
+        "apiCostUsd": null,
+        "recommendationQuality": "미실행 (OPENAI_API_KEY 설정 후 --run-live-llm 실행 가능)"
+      }
+    ],
+    "deterministicQuestionLogs": [
+      {
+        "id": "Q1",
+        "dataset": "research_180d",
+        "question": "최근 7일 통합 ROAS와 직전 7일 대비 변화를 알려줘.",
+        "expectedTool": "compare_periods",
+        "selectedTool": "compare_periods",
+        "toolMatch": true,
+        "groundTruth": "최근 ROAS 433.1% / 직전 ROAS 449.1%",
+        "actualAnswer": "최근 7일 통합 ROAS는 433.1%이며, 직전 7일 ROAS는 449.1%입니다.",
+        "matchedNumbers": "2/2",
+        "numericAccurate": true,
+        "grounded": true,
+        "unsupportedNumberCount": 0,
+        "latencyMs": 4.193
+      },
+      {
+        "id": "Q2",
+        "dataset": "research_180d",
+        "question": "현재 가장 ROAS 성과가 좋은 캠페인은 뭐야?",
+        "expectedTool": "get_campaign_performance",
+        "selectedTool": "get_campaign_performance",
+        "toolMatch": true,
+        "groundTruth": "Google_브랜드검색_핵심키워드 (813.2%)",
+        "actualAnswer": "최근 7일 최고 성과 캠페인은 Google_브랜드검색_핵심키워드(ROAS 813.2%)입니다.",
+        "matchedNumbers": "1/1",
+        "numericAccurate": true,
+        "grounded": true,
+        "unsupportedNumberCount": 0,
+        "latencyMs": 14.237
+      },
+      {
+        "id": "Q3",
+        "dataset": "research_180d",
+        "question": "광고비를 줄여야 할 최저 ROAS 캠페인을 찾아줘.",
+        "expectedTool": "get_campaign_performance",
+        "selectedTool": "get_campaign_performance",
+        "toolMatch": true,
+        "groundTruth": "Kakao_비즈보드_리마케팅 (297.4%)",
+        "actualAnswer": "최근 7일 최저 ROAS 캠페인은 Kakao_비즈보드_리마케팅(ROAS 297.4%)입니다.",
+        "matchedNumbers": "1/1",
+        "numericAccurate": true,
+        "grounded": true,
+        "unsupportedNumberCount": 0,
+        "latencyMs": 11.293
+      },
+      {
+        "id": "Q4",
+        "dataset": "research_180d",
+        "question": "Meta Ads의 최근 7일 CPA와 ROAS는 얼마야?",
+        "expectedTool": "calculate_kpi_breakdown",
+        "selectedTool": "calculate_kpi_breakdown",
+        "toolMatch": true,
+        "groundTruth": "Meta CPA ₩20,527 / ROAS 365.3%",
+        "actualAnswer": "Meta Ads 최근 7일 CPA는 ₩20,527, ROAS는 365.3%입니다.",
+        "matchedNumbers": "2/2",
+        "numericAccurate": true,
+        "grounded": true,
+        "unsupportedNumberCount": 0,
+        "latencyMs": 11.656
+      },
+      {
+        "id": "Q5",
+        "dataset": "research_180d",
+        "question": "최근 7일 전체 광고비와 총 매출은 얼마야?",
+        "expectedTool": "compare_periods",
+        "selectedTool": "compare_periods",
+        "toolMatch": true,
+        "groundTruth": "광고비 ₩38,477,880 / 매출 ₩166,637,493",
+        "actualAnswer": "최근 7일 총 광고비는 ₩38,477,880, 총 매출은 ₩166,637,493입니다.",
+        "matchedNumbers": "2/2",
+        "numericAccurate": true,
+        "grounded": true,
+        "unsupportedNumberCount": 0,
+        "latencyMs": 3.917
+      },
+      {
+        "id": "Q6",
+        "dataset": "research_180d",
+        "question": "4개 매체 중 최근 7일 ROAS가 가장 높은 매체는 어디야?",
+        "expectedTool": "calculate_kpi_breakdown",
+        "selectedTool": "calculate_kpi_breakdown",
+        "toolMatch": true,
+        "groundTruth": "Google Ads (572.8%)",
+        "actualAnswer": "최근 7일 최고 ROAS 매체는 Google Ads이며 ROAS는 572.8%입니다.",
+        "matchedNumbers": "1/1",
+        "numericAccurate": true,
+        "grounded": true,
+        "unsupportedNumberCount": 0,
+        "latencyMs": 13.282
+      },
+      {
+        "id": "Q7",
+        "dataset": "research_180d",
+        "question": "최근 7일 통합 CPA와 총 전환 수는 몇 건이야?",
+        "expectedTool": "compare_periods",
+        "selectedTool": "compare_periods",
+        "toolMatch": true,
+        "groundTruth": "CPA ₩18,314 / 전환 2101건",
+        "actualAnswer": "최근 7일 통합 CPA는 ₩18,314, 총 전환 수는 2101건입니다.",
+        "matchedNumbers": "2/2",
+        "numericAccurate": true,
+        "grounded": true,
+        "unsupportedNumberCount": 0,
+        "latencyMs": 3.592
+      },
+      {
+        "id": "Q8",
+        "dataset": "research_180d",
+        "question": "최근 14일 이상 탐지 건수와 가장 시급한 문제를 점검해 줘.",
+        "expectedTool": "get_detected_anomalies",
+        "selectedTool": "get_detected_anomalies",
+        "toolMatch": true,
+        "groundTruth": "주입된 실제 이상 5건(최근 14일) 대비 실측 탐지 비교",
+        "actualAnswer": "최근 14일 EWMA-Hybrid v2 탐지 결과 총 12건의 캠페인-일자 이상 징후가 탐지되었습니다.",
+        "matchedNumbers": "0/1",
+        "numericAccurate": false,
+        "grounded": true,
+        "unsupportedNumberCount": 0,
+        "latencyMs": 635.672
+      },
+      {
+        "id": "Q9",
+        "dataset": "research_180d",
+        "question": "광고비 100만 원을 추가 투입하면 어느 매체에 우선 배분하는 게 좋을까?",
+        "expectedTool": "simulate_extra_budget",
+        "selectedTool": "simulate_extra_budget",
+        "toolMatch": true,
+        "groundTruth": "총예산 ₩39,477,880 · 우선 매체 Google Ads",
+        "actualAnswer": "추가 예산 ₩1,000,000 배분 시 총 예산 ₩39,477,880 기준 최우선 증액 매체는 Google Ads(최근 ROAS 572.8%)입니다.",
+        "matchedNumbers": "2/2",
+        "numericAccurate": true,
+        "grounded": true,
+        "unsupportedNumberCount": 0,
+        "latencyMs": 12.472
+      },
+      {
+        "id": "Q10",
+        "dataset": "research_180d",
+        "question": "오늘 광고 운영 현황 일간 브리핑 리포트로 정리해 줘.",
+        "expectedTool": "generate_ops_report",
+        "selectedTool": "generate_ops_report",
+        "toolMatch": true,
+        "groundTruth": "광고비 ₩38,477,880 / ROAS 433.1% 보고서",
+        "actualAnswer": "일간 운영 보고서를 생성했습니다. 최근 7일 광고비 ₩38,477,880, 매출 ₩166,637,493, 통합 ROAS 433.1%입니다.",
+        "matchedNumbers": "2/2",
+        "numericAccurate": true,
+        "grounded": true,
+        "unsupportedNumberCount": 0,
+        "latencyMs": 3.368
+      },
+      {
+        "id": "Q11",
+        "dataset": "uploaded_custom",
+        "question": "업로드된 데이터에서 효율 1위 캠페인은 무엇이야?",
+        "expectedTool": "get_campaign_performance",
+        "selectedTool": "get_campaign_performance",
+        "toolMatch": true,
+        "groundTruth": "Custom_Brand_Alpha (ROAS 600.0%)",
+        "actualAnswer": "최근 7일 최고 성과 캠페인은 Custom_Brand_Alpha(ROAS 600.0%)입니다.",
+        "matchedNumbers": "1/1",
+        "numericAccurate": true,
+        "grounded": true,
+        "unsupportedNumberCount": 0,
+        "latencyMs": 11.216
+      },
+      {
+        "id": "Q12",
+        "dataset": "uploaded_custom",
+        "question": "업로드된 계정의 최근 7일 지출과 매출 합계를 알려줘.",
+        "expectedTool": "compare_periods",
+        "selectedTool": "compare_periods",
+        "toolMatch": true,
+        "groundTruth": "지출 ₩3,640,000 / 매출 ₩15,120,000",
+        "actualAnswer": "최근 7일 총 광고비는 ₩3,640,000, 총 매출은 ₩15,120,000입니다.",
+        "matchedNumbers": "2/2",
+        "numericAccurate": true,
+        "grounded": true,
+        "unsupportedNumberCount": 0,
+        "latencyMs": 3.825
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "generatedAtUtc": "2026-12-15T02:58:25.399Z",
+  "sourceDataset": "research/holdout_parity_dataset.json",
+  "detectorModel": "ewma-hybrid-v2",
+  "seeds": [
+    20261219,
+    20261220,
+    20261221
+  ],
+  "evaluatedCampaignDays": 1215,
+  "coreParityMatched": 1215,
+  "coreParityAgreementPct": 100,
+  "microPooled": {
+    "precision": 66.36,
+    "recall": 87.65,
+    "f1": 75.53,
+    "fpr": 3.17,
+    "tp": 71,
+    "fp": 36,
+    "tn": 1098,
+    "fn": 10
+  },
+  "macroSeedMean": {
+    "precision": 67.7,
+    "recall": 87.38,
+    "f1": 75.82,
+    "fpr": 3.18
+  },
+  "perSeed": [
+    {
+      "seed": 20261219,
+      "precision": 66.67,
+      "recall": 92.86,
+      "f1": 77.61,
+      "fpr": 3.45,
+      "tp": 26,
+      "fp": 13,
+      "tn": 364,
+      "fn": 2
+    },
+    {
+      "seed": 20261220,
+      "precision": 76.92,
+      "recall": 80,
+      "f1": 78.43,
+      "fpr": 1.58,
+      "tp": 20,
+      "fp": 6,
+      "tn": 374,
+      "fn": 5
+    },
+    {
+      "seed": 20261221,
+      "precision": 59.52,
+      "recall": 89.29,
+      "f1": 71.43,
+      "fpr": 4.51,
+      "tp": 25,
+      "fp": 17,
+      "tn": 360,
+      "fn": 3
+    }
+  ],
+  "executionMs": 80.37
+}

@@ -1,0 +1,8 @@
+# AdPilot AX 2.1 — Python Business Analytics Research Module Dependencies
+# Tested on Python 3.12.7
+numpy>=2.0.0,<3.0.0
+pandas>=2.2.0,<3.1.0
+scipy>=1.14.0,<2.0.0
+scikit-learn>=1.5.0,<2.0.0
+xgboost>=2.1.0,<4.0.0
+statsmodels>=0.14.0,<0.15.0

@@ -1,0 +1,82 @@
+{
+  "name": "AdPilot AX - 02 Campaign QA & Anomaly Guard",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "adpilot-campaign-qa",
+        "responseMode": "lastNode"
+      },
+      "id": "webhook-1",
+      "name": "Campaign Update Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.ADPILOT_BASE_URL || 'http://localhost:3000'}}/api/agent",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"question\": \"이번 주 광고 운영에서 가장 시급한 문제는 뭐야?\"}"
+      },
+      "id": "http-qa",
+      "name": "Run QA & Anomaly Diagnostics",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{$json.proposals ? $json.proposals.length : 0}}",
+              "operation": "larger",
+              "value2": 0
+            }
+          ]
+        }
+      },
+      "id": "if-proposals",
+      "name": "Has Urgent Proposals?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [760, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nreturn [{ json: { status: 'APPROVAL_REQUIRED', proposals: data.proposals, answer: data.answer } }];"
+      },
+      "id": "approval-queue",
+      "name": "Prepare Human-in-the-Loop Approval Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1020, 260]
+    }
+  ],
+  "connections": {
+    "Campaign Update Webhook": {
+      "main": [[{ "node": "Run QA & Anomaly Diagnostics", "type": "main", "index": 0 }]]
+    },
+    "Run QA & Anomaly Diagnostics": {
+      "main": [[{ "node": "Has Urgent Proposals?", "type": "main", "index": 0 }]]
+    },
+    "Has Urgent Proposals?": {
+      "main": [
+        [
+          {
+            "node": "Prepare Human-in-the-Loop Approval Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "project": "AdPilot AX"
+  }
+}
